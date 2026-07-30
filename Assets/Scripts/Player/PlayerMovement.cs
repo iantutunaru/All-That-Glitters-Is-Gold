@@ -1,11 +1,14 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Player
 {
+    [RequireComponent(typeof(Rigidbody))]
     public class PlayerMovement : MonoBehaviour
     {
+        [Header("Lane Movement")]
         [Range(0.1f, 10.0f)]
         [SerializeField] private float moveSpeed = 2f;
         
@@ -15,86 +18,158 @@ namespace Player
         [Min(0.1f)]
         [SerializeField] private float laneWidth = 4f;
         
+        [Tooltip("The world-space X position around which the lanes are centred.")]
+        [SerializeField] private float laneCentreX = 0f;
+        
+        [Header("References")]
         [SerializeField] private Rigidbody rigidBody;
         
-        private Vector2 _targetPosition;
-        private Vector3 _newPosition;
-        private IEnumerator _step;
-
-        private float _minLanePosition = 0f;
-        private float _centerPosition = 0f;
-        private float _maxLanePosition = 0f;
+        private int _currentLane;
+        private Coroutine _stepCoroutine;
 
         private void Awake()
         {
-            _targetPosition = transform.position;
-            
-            for (int i = 0; i < numOfLanes; i++)
+            if (rigidBody == null)
             {
-                _maxLanePosition += laneWidth;
+                rigidBody = GetComponent<Rigidbody>();
             }
             
-            _minLanePosition = _maxLanePosition * -1;
+            _currentLane = numOfLanes / 2;
+
+            SnapToLane(_currentLane);
+        }
+
+        private void OnDisable()
+        {
+            if (_stepCoroutine != null)
+            {
+                StopCoroutine(_stepCoroutine);
+                _stepCoroutine = null;
+            }
         }
 
         private void OnMove(InputAction.CallbackContext context)
         {
-            HandleMovement(context.ReadValue<Vector2>());
+            if (!context.performed) return;
+            
+            Vector2 input = context.ReadValue<Vector2>();
+            
+            HandleMovement(input);
         }
 
         private void HandleMovement(Vector2 input)
         {
-            switch (input.x)
+            int movementDirection;
+            
+            if (input.x > 0f)
             {
-                case 0:
-                    return;
-                case > 0:
-                    // check if we are at right border
-                    if (transform.position.x < _maxLanePosition && _targetPosition.x < _maxLanePosition)
-                    {
-                        _targetPosition.x += laneWidth;
-
-                        if (_step != null)
-                        {
-                            StopCoroutine(_step);
-                        }
-                        
-                        _step = Step(_targetPosition);
-                        StartCoroutine(_step);
-                    }
-                    // if no, then assign target lane
-                    break;
-                case < 0:
-                    if (transform.position.x > _minLanePosition && _targetPosition.x > _minLanePosition)
-                    {
-                        _targetPosition.x -= laneWidth;
-
-                        if (_step != null)
-                        {
-                            StopCoroutine(_step);
-                        }
-                        
-                        _step = Step(_targetPosition);
-                        StartCoroutine(_step);
-                    }
-                    // step left
-                    break;
+                movementDirection = 1;
             }
-
-
-            // Do step
-        }
-
-        private IEnumerator Step(Vector3 targetPosition)
-        {
-            for (float timePassed = 0f; timePassed < 1f; timePassed += Time.deltaTime * moveSpeed)
+            else if (input.x < 0f)
             {
-                //transform.position = Vector3.Lerp(_currentPosition, targetPosition, t);
-                rigidBody.MovePosition(Vector3.Lerp(transform.position, targetPosition, timePassed));
-                yield return null;
+                movementDirection = -1;
+            }
+            else
+            {
+                return;
             }
             
-            transform.position = targetPosition;
+            int previousLane = _currentLane;
+            
+            _currentLane = Mathf.Clamp(_currentLane + movementDirection, 0, numOfLanes - 1);
+
+            if (_currentLane == previousLane)
+            {
+                return;
+            }
+
+            float targetX = GetLanePosition(_currentLane);
+            
+            if (_stepCoroutine != null)
+            {
+                StopCoroutine(_stepCoroutine);
+            }
+
+            _stepCoroutine = StartCoroutine((Step(targetX)));
+        }
+        
+        private IEnumerator Step(float targetX)
+        {
+            float startX = rigidBody.position.x;
+            float progress = 0f;
+
+            while (progress < 1f)
+            {
+                progress += Time.fixedDeltaTime * moveSpeed;
+                
+                Vector3 nextPosition = rigidBody.position;
+                
+                nextPosition.x = Mathf.Lerp(startX, targetX, Mathf.Clamp01(progress));
+                
+                rigidBody.MovePosition(nextPosition);
+
+                yield return new WaitForFixedUpdate();
+            }
+            
+            Vector3 finalPosition = rigidBody.position;
+            finalPosition.x = targetX;
+            
+            rigidBody.MovePosition(finalPosition);
+            
+            _stepCoroutine = null;
+        }
+        
+        private float GetLanePosition(int laneIndex)
+        {
+            float centreIndex = (numOfLanes - 1) / 2f;
+            float distanceFromCentre = laneIndex -  centreIndex;
+            float horizontalOffset = distanceFromCentre * laneWidth;
+            
+            return laneCentreX + horizontalOffset;
+        }
+
+        private void SnapToLane(int laneIndex)
+        {
+            Vector3 position = rigidBody.position;
+            position.x = GetLanePosition(laneIndex);
+            
+            rigidBody.position = position;
+        }
+
+        private void OnValidate()
+        {
+            numOfLanes = Mathf.Max(1, numOfLanes);
+            laneWidth = Mathf.Max(0.1f, laneWidth);
+            moveSpeed = Mathf.Max(0.1f, moveSpeed);
+        }
+
+        private void OnDrawGizmosSelected()
+        {
+            if (numOfLanes < 1 || laneWidth <= 0f)
+            {
+                return;
+            }
+            
+            const float gizmoLength = 20f;
+
+            for (int laneIndex = 0; laneIndex < numOfLanes; laneIndex++)
+            {
+                float laneX = GetLanePosition(laneIndex);
+
+                Vector3 lineStart = new Vector3(
+                    laneX,
+                    transform.position.y,
+                    transform.position.z - gizmoLength / 2f
+                );
+
+                Vector3 lineEnd = new Vector3(
+                    laneX,
+                    transform.position.y,
+                    transform.position.z + gizmoLength / 2f
+                );
+
+                Gizmos.DrawLine(lineStart, lineEnd);
+            }
         }
     }
 }
