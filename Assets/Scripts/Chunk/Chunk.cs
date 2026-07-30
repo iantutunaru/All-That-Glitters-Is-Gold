@@ -7,13 +7,13 @@ public class Chunk : MonoBehaviour
 
     private LevelManager _levelManager;
     
-    private void FixedUpdate()
+    private void Update()
     {
-        transform.Translate(0, 0, moveSpeed * Time.fixedDeltaTime * -1);
+        transform.Translate(0, 0, moveSpeed * Time.deltaTime * -1);
 
         if (transform.position.z < destroyThreshold)
         {
-            _levelManager.ChunkDestroyed();
+            _levelManager.ChunkDestroyed(this);
             Destroy(gameObject);
         }
     }

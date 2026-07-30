@@ -28,14 +28,6 @@ public class LevelManager : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
-    {
-        if (_chunkCount < levelLength)
-        {
-            SpawnChunk();
-        }
-    }
-
     private void SpawnChunk()
     {
         if (_chunkCount != 0)
@@ -49,8 +41,10 @@ public class LevelManager : MonoBehaviour
         _chunkCount++;
     }
 
-    public void ChunkDestroyed()
+    public void ChunkDestroyed(Chunk destroyedChunk)
     {
+        _chunks.Remove(destroyedChunk.GameObject());
         _chunkCount--;
+        SpawnChunk();
     }
 }
