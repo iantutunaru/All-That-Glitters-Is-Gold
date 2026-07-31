@@ -4,51 +4,98 @@ namespace Pickup
 {
     public abstract class Pickup : MonoBehaviour
     {
-        [SerializeField] private float floatSpeed = 0.5f;
-        [SerializeField] private float rotationSpeed = 0.5f;
+        [Header("Visual Reference")]
+        [Tooltip("The model that floats and rotates. Preferably a child of this object.")]
+        [SerializeField] private Transform visual;
 
-        private float _floatDuration;
-        private Vector3 _floatDirection;
+        [Header("Floating")] [Min(0f)] 
+        [SerializeField] private float bobHeight = 0.25f;
 
-        private const string PlayerString = "Player";
+        [Min(0f)] [Tooltip("Number of complete up-and-down movements per second.")] 
+        [SerializeField] private float bobFrequency = 1f;
+
+        [SerializeField] private bool randomizeAnimationPhase = true;
+
+        [Header("Rotation")] [Tooltip("Rotation speed in degrees per second.")] 
+        [SerializeField] private float rotationSpeed = 90f;
         
-        private void Awake()
+        private const string PlayerTag = "Player";
+        
+        private Vector3 _startingLocalPosition;
+        private Quaternion _startingLocalRotation;
+
+        private float _animationTime;
+        private float _animationPhase;
+        private bool _hasBeenCollected;
+
+        protected virtual void Awake()
         {
-            _floatDuration = 0f;
-            _floatDirection = Vector3.up;
+            if (visual == null)
+            {
+                visual = transform;
+            }
+        }
+
+        protected virtual void OnEnable()
+        {
+            _hasBeenCollected = false;
+            _animationTime = 0f;
+            
+            _startingLocalPosition = visual.localPosition;
+            _startingLocalRotation = visual.localRotation;
+            
+            _animationPhase = randomizeAnimationPhase ? Random.Range(0f, Mathf.PI * 2f) : 0f;
         }
 
         private void Update()
         {
-            if (_floatDuration > 0.5f)
-            {
-                if (_floatDirection == Vector3.up)
-                {
-                    _floatDirection = Vector3.down;
-                }
-                else
-                {
-                    _floatDirection = Vector3.up;
-                }
-                
-                _floatDuration = 0f;
-            }
-
-            _floatDuration  += Time.deltaTime;
-            
-            transform.Translate(_floatDirection * floatSpeed * Time.deltaTime);
-            transform.Rotate(0f, rotationSpeed * Time.deltaTime, 0f);
+            AnimateVisual();
         }
-        
+
+        private void AnimateVisual()
+        {
+            _animationTime += Time.deltaTime;
+            
+            float bobAngle = _animationTime * bobFrequency * Mathf.PI * 2f + _animationPhase;
+            
+            float verticalOffset = Mathf.Sin(bobAngle) * bobHeight;
+            
+            visual.localPosition = _startingLocalPosition + Vector3.up * verticalOffset;
+
+            float rotationAngle = _animationTime * rotationSpeed;
+            
+            visual.localRotation = _startingLocalRotation * Quaternion.Euler(0f, rotationAngle, 0f);
+        }
+
         private void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag(PlayerString))
+            if (_hasBeenCollected)
             {
-                // Pick Up
-                Destroy(gameObject);
+                return;
             }
+            
+            if (!other.CompareTag(PlayerTag))
+            {
+                return;
+            }
+            
+            Collect(other.gameObject);
+        }
+
+        private void Collect(GameObject collector)
+        {
+            _hasBeenCollected = true;
+            
+            OnPickup(collector);
+            RemovePickup();
         }
         
-        protected abstract void OnPickup();
+        protected abstract void OnPickup(GameObject collector);
+
+        protected virtual void RemovePickup()
+        {
+            // TO-DO: Can be replaced with object pool call in the future.
+            Destroy(gameObject);
+        }
     }
 }
