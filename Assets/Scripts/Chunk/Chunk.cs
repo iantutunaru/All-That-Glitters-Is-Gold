@@ -1,25 +1,57 @@
 using UnityEngine;
 
-public class Chunk : MonoBehaviour
+namespace Chunk
 {
-    [SerializeField] private float moveSpeed = 5f;
-    [SerializeField] private float destroyThreshold = -10f;
-
-    private LevelManager _levelManager;
-    
-    private void Update()
+    public class Chunk : MonoBehaviour
     {
-        transform.Translate(0, 0, moveSpeed * Time.deltaTime * -1);
-
-        if (transform.position.z < destroyThreshold)
+        private const float MinimumForwardLength = 0.01f;
+        
+        [Header("Connection Points")]
+        [SerializeField] private Transform startPoint;
+        [SerializeField] private Transform endPoint;
+        
+        public Transform StartPoint => startPoint;
+        public Transform EndPoint => endPoint;
+        
+        public float ForwardLength
         {
-            _levelManager.ChunkDestroyed(this);
-            Destroy(gameObject);
+            get {
+                if (!IsConfigured)
+                {
+                    return 0f;
+                }
+                
+                Vector3 startToEnd = endPoint.position - startPoint.position;
+                
+                return Vector3.Dot(startToEnd, startPoint.forward);
+            }
         }
-    }
 
-    public void Init(LevelManager levelManager)
-    {
-        _levelManager = levelManager;
+        public bool ExtendsForward => IsConfigured && ForwardLength > MinimumForwardLength;
+        
+        public bool IsConfigured => startPoint != null && endPoint != null;
+
+        public void Move(float distance)
+        {
+            transform.position += Vector3.back * distance;    
+        }
+
+        public void PlaceStartAt(Vector3 targetPosition, Quaternion targetRotation)
+        {
+            if (!IsConfigured)
+            {
+                Debug.LogError($"Chunk '{name}' has not been configured correctly.",  this);
+                
+                return;
+            }
+            
+            Quaternion rotationDifference = targetRotation * Quaternion.Inverse(startPoint.rotation);
+            
+            transform.rotation = rotationDifference * transform.rotation;
+            
+            Vector3 positionDifference = targetPosition - startPoint.position;
+            
+            transform.position += positionDifference;
+        }
     }
 }

@@ -1,50 +1,171 @@
 using System.Collections.Generic;
-using System.Linq;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class LevelManager : MonoBehaviour
+namespace Managers
 {
-    [SerializeField] private GameObject[] chunks;
-    [SerializeField] private int chunkLength;
-    [SerializeField] private int levelLength;
-    
-    private int _chunkCount;
-    private float _chunkLength;
-    private Vector3 _chunkSpawnPosition;
-    private List<GameObject> _chunks;
-
-    private void Awake()
+    public class LevelManager : MonoBehaviour
     {
-        _chunkCount = 0;
-        _chunkLength = chunks[0].transform.lossyScale.z;
-        _chunks = new List<GameObject>();
+        [Header("Chunk Setup")]
+        [SerializeField] private Chunk.Chunk[] chunkPrefabs;
+
+        [Min(1)] 
+        [SerializeField] private int activeChunkCount = 5;
         
-        _chunkSpawnPosition = transform.position;
+        [Tooltip("Optional parent for spawned chunks.")]
+        [SerializeField] private Transform chunkParent;
         
-        for (int i = 0; i < levelLength; i++)
+        [Header("Movement")]
+        [Min(0f)]
+        [SerializeField] private float moveSpeed = 5f;
+
+        [Tooltip("A chunk is removed once its End Point passes this Z position")]
+        [SerializeField] private float despawnZ = -10f;
+        
+        private readonly Queue<Chunk.Chunk> _activeChunks = new Queue<Chunk.Chunk>();
+        
+        private Chunk.Chunk _lastChunk;
+
+        private void Awake()
         {
-            SpawnChunk();
-        }
-    }
+            if (!ValidateSetup())
+            {
+                enabled = false;
+                return;
+            }
 
-    private void SpawnChunk()
-    {
-        if (_chunkCount != 0)
+            SpawnInitialChunks();
+        }
+
+        private void Update()
         {
-            _chunkSpawnPosition.z = _chunks.Last().GameObject().transform.position.z + _chunkLength;
+            MoveChunks();
+            RemovePassedChunks();
         }
-        
-        Chunk newChunk = Instantiate(chunks[0], _chunkSpawnPosition, Quaternion.identity).GetComponent<Chunk>();
-        _chunks.Add(newChunk.GameObject());
-        newChunk.Init(this);
-        _chunkCount++;
-    }
 
-    public void ChunkDestroyed(Chunk destroyedChunk)
-    {
-        _chunks.Remove(destroyedChunk.GameObject());
-        _chunkCount--;
-        SpawnChunk();
+        private void SpawnInitialChunks()
+        {
+            Vector3 nextSpawnPosition = transform.position;
+            Quaternion nextSpawnRotation = transform.rotation;
+
+            for (int i = 0; i < activeChunkCount; i++)
+            {
+                Chunk.Chunk newChunk = SpawnChunk(nextSpawnPosition, nextSpawnRotation);
+
+                if (newChunk == null)
+                {
+                    return;
+                }
+                
+                nextSpawnPosition = newChunk.EndPoint.position;
+                nextSpawnRotation = newChunk.EndPoint.rotation;
+            }
+        }
+
+        private Chunk.Chunk SpawnChunk(Vector3 spawnPosition, Quaternion spawnRotation)
+        {
+            int randomIndex = Random.Range(0, chunkPrefabs.Length);
+            Chunk.Chunk selectedPrefab = chunkPrefabs[randomIndex];
+
+            Chunk.Chunk newChunk = Instantiate(selectedPrefab, chunkParent);
+            
+            newChunk.PlaceStartAt(spawnPosition, spawnRotation);
+
+            if (newChunk.EndPoint.position.z <= spawnPosition.z)
+            {
+                Debug.LogError($"Chunk '{newChunk.name}' was placed backwards. " +
+                               $"Spawn Z: {spawnPosition.z}, " +
+                               $"End Point Z: {newChunk.EndPoint.position.z}. " +
+                               "Check its Start Point, End Point and rotation.", newChunk);
+                
+                Destroy(newChunk.gameObject);
+                enabled = false;
+
+                return null;
+            }
+            
+            _activeChunks.Enqueue(newChunk);
+            _lastChunk = newChunk;
+            
+            return newChunk;
+        }
+
+        private void MoveChunks()
+        {
+            float moveDistance = moveSpeed * Time.deltaTime;
+
+            foreach (Chunk.Chunk chunk in _activeChunks)
+            {
+                chunk.Move(moveDistance);
+            }
+        }
+
+        private void RemovePassedChunks()
+        {
+            if (_activeChunks.Count == 0)
+            {
+                return;
+            }
+
+            Chunk.Chunk oldestChunk = _activeChunks.Peek();
+
+            if (oldestChunk.EndPoint.position.z > despawnZ)
+            {
+                return;
+            }
+            
+            ReplaceOldestChunk();
+        }
+
+        private void ReplaceOldestChunk()
+        {
+            Vector3 nextSpawnPosition = _lastChunk.EndPoint.position;
+            Quaternion nextSpawnRotation = _lastChunk.EndPoint.rotation;
+            
+            Chunk.Chunk oldestChunk = _activeChunks.Dequeue();
+            
+            Destroy(oldestChunk.gameObject);
+            
+            SpawnChunk(nextSpawnPosition, nextSpawnRotation);
+        }
+
+        private bool ValidateSetup()
+        {
+            if (chunkPrefabs == null || chunkPrefabs.Length == 0)
+            {
+                Debug.LogError("LevelManager requires at least one Chunk prefab.", this);
+                
+                return false;
+            }
+
+            for (int i = 0; i < chunkPrefabs.Length; i++)
+            {
+                Chunk.Chunk prefab = chunkPrefabs[i];
+
+                if (prefab == null)
+                {
+                    Debug.LogError($"Chunk prefab at index {i} is missing", this);
+                    
+                    return false;
+                }
+
+                if (!prefab.IsConfigured)
+                {
+                    Debug.LogError($"Chunk prefab '{prefab.name}' requires a Start Point and End Point.", prefab);
+                    
+                    return false;
+                }
+
+                if (!prefab.ExtendsForward)
+                {
+                    Debug.LogError($"Chunk prefab '{prefab.name}' doesn't extends forward. " +
+                                   $"Its End Point must be position ahead of its Star Point. " +
+                                   $"Calculated forward length: {prefab.ForwardLength}", prefab);
+                    
+                    return false;
+                }
+            }
+            
+            return true;
+        }
     }
 }
