@@ -1,37 +1,58 @@
+using System;
 using Interfaces;
 using UnityEngine;
 
-public class PlayerHealth : MonoBehaviour, IDamageable
+namespace Player
 {
-    [Min(1)] 
-    [SerializeField] private int maxHealth = 3;
+    public class PlayerHealth : MonoBehaviour, IDamageable
+    {
+        public event Action<int> HealthChanged;
+        public event Action Died;
     
-    private int _currentHealth;
+        [Min(1)] 
+        [SerializeField] private int maxHealth = 3;
+    
+        public int CurrentHealth { get; private set; }
+        public int MaxHealth => maxHealth;
 
-    private void Awake()
-    {
-        _currentHealth = maxHealth;
-    }
-    
-    public void TakeDamage(int amount)
-    {
-        if (amount <= 0)
+        private void Awake()
         {
-            return;
+            CurrentHealth = maxHealth;
         }
+    
+        public void TakeDamage(int damage)
+        {
+            if (damage <= 0 || CurrentHealth <= 0)
+            {
+                return;
+            }
         
-        _currentHealth = Mathf.Max(0, _currentHealth - amount);
+            CurrentHealth = Mathf.Max(CurrentHealth - damage, 0);
 
-        Debug.Log($"Player health: {_currentHealth}");
+            HealthChanged?.Invoke(CurrentHealth);
 
-        if (_currentHealth == 0)
-        {
-            Die();
+            if (CurrentHealth == 0)
+            {
+                Died?.Invoke();
+            }
         }
-    }
 
-    private void Die()
-    {
-        Debug.Log("Player died.");
+        public void Heal(int heal)
+        {
+            if (heal <= 0 || CurrentHealth <= 0)
+            {
+                return;
+            }
+        
+            int newHealth = Mathf.Min(CurrentHealth + heal, maxHealth);
+
+            if (newHealth == CurrentHealth)
+            {
+                return;
+            }
+        
+            CurrentHealth = newHealth;
+            HealthChanged?.Invoke(CurrentHealth);
+        }
     }
 }
