@@ -1,3 +1,4 @@
+using Interfaces;
 using UnityEngine;
 
 namespace Obstacle
@@ -27,10 +28,16 @@ namespace Obstacle
                 return;
             }
             
-            //Look for IDamageable in the collider and if so then deal damage.
+            IDamageable damageable = other.GetComponentInParent<IDamageable>();
+
+            if (damageable == null)
+            {
+                return;
+            }
             
             _hasDealtDamage = true;
             
+            damageable.TakeDamage(damage);
             OnDamageDealt(other);
         }
 
