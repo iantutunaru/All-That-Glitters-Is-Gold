@@ -960,7 +960,10 @@ GameObject:
   m_Component:
   - component: {fileID: 516767322}
   - component: {fileID: 516767323}
+  - component: {fileID: 516767325}
   - component: {fileID: 516767324}
+  - component: {fileID: 516767326}
+  - component: {fileID: 516767327}
   m_Layer: 0
   m_Name: Managers
   m_TagString: Untagged
@@ -1013,6 +1016,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7af9150eeb776346b5ee0ef2b2bd833, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.ScoreManager
+--- !u!114 &516767325
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 516767321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ff6fca75c0593e41a503433126260ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Managers.MenuManager
+--- !u!114 &516767326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 516767321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb2da5cdbfb0d244e826156d4424f5c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Managers.GameOverManager
+  gameFlow: {fileID: 516767325}
+  playerHealth: {fileID: 2050891029}
+  gameOverUI: {fileID: 1758543841}
+  tryAgainButton: {fileID: 153932048}
+  exitButton: {fileID: 952604124}
+--- !u!114 &516767327
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 516767321}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41a9d0b661160a747afa7cd1c82f26ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Managers.PauseMenuController
+  gameFlow: {fileID: 516767325}
+  pauseMenu: {fileID: 0}
+  resumeButton: {fileID: 0}
 --- !u!1 &566788972
 GameObject:
   m_ObjectHideFlags: 0
