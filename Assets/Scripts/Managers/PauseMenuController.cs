@@ -11,6 +11,20 @@ namespace Managers
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private Button resumeButton;
         
+        public void TogglePause()
+        {
+            switch (gameFlow.State)
+            {
+                case GameState.Playing:
+                    OpenPauseMenu();
+                    break;
+
+                case GameState.Paused:
+                    Resume();
+                    break;
+            }
+        }
+        
         public void OpenPauseMenu()
         {
             if (!gameFlow.Pause())
@@ -19,7 +33,7 @@ namespace Managers
             pauseMenu.SetActive(true);
             resumeButton.Select();
         }
-
+        
         public void Resume()
         {
             if (!gameFlow.Resume())

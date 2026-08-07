@@ -20,15 +20,11 @@ namespace Managers
         private void OnEnable()
         {
             playerHealth.Died += ShowGameOver;
-            tryAgainButton.onClick.AddListener(Restart);
-            exitButton.onClick.AddListener(Exit);
         }
 
         private void OnDisable()
         {
             playerHealth.Died -= ShowGameOver;
-            tryAgainButton.onClick.RemoveListener(Restart);
-            exitButton.onClick.RemoveListener(Exit);
         }
 
         private void ShowGameOver()
