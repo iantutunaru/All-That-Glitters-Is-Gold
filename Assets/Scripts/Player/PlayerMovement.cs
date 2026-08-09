@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,24 +6,54 @@ namespace Player
     [RequireComponent(typeof(Rigidbody))]
     public class PlayerMovement : MonoBehaviour
     {
-        [Header("Lane Movement")]
-        [Range(0.1f, 10.0f)]
+        [Header("Lane Movement")] 
+        [Range(0.1f, 10.0f)] 
         [SerializeField] private float moveSpeed = 2f;
-        
-        [Min(1)]
+
+        [Min(1)] 
         [SerializeField] private int numOfLanes = 3;
-        
-        [Min(0.1f)]
+
+        [Min(0.1f)] 
         [SerializeField] private float laneWidth = 4f;
-        
-        [Tooltip("The world-space X position around which the lanes are centred.")]
+
+        [Tooltip("The world-space X position around which the lanes are centred.")] 
         [SerializeField] private float laneCentreX = 0f;
-        
-        [Header("References")]
+
+        [Header("References")] 
         [SerializeField] private Rigidbody rigidBody;
-        
+        [SerializeField] private Transform playerVisual;
+        [SerializeField] private CapsuleCollider bodyCollider;
+
+        [Header("Jump")] 
+        [SerializeField] private float jumpHeight = 2f;
+        [SerializeField] private float jumpDuration = 0.75f;
+
+        [Header("Duck")] 
+        [SerializeField] private float duckHeight = 1f;
+        [SerializeField] private float duckDuration = 0.65f;
+
+        private enum VerticalState
+        {
+            Grounded,
+            Jumping,
+            Ducking
+        }
+
+        private VerticalState _verticalState;
+        private float _groundY;
+        private float _jumpTime;
+        private float _duckTime;
+
+        private float _standingHeight;
+        private Vector3 _standingCenter;
+        private Vector3 _standingVisualScale;
+        private Vector3 _standingVisualPosition;
+
         private int _currentLane;
-        private Coroutine _stepCoroutine;
+        private float _laneStartX;
+        private float _targetLaneX;
+        private float _laneProgress;
+        private bool _isChangingLane;
 
         private void Awake()
         {
@@ -33,22 +61,93 @@ namespace Player
             {
                 rigidBody = GetComponent<Rigidbody>();
             }
-            
+
             _currentLane = numOfLanes / 2;
 
             SnapToLane(_currentLane);
+            
+            _laneStartX = rigidBody.position.x;
+            _targetLaneX = rigidBody.position.x;
+            _laneProgress = 1f;
+
+            _groundY = rigidBody.position.y;
+
+            _standingHeight = bodyCollider.height;
+            _standingCenter = bodyCollider.center;
+            
+            _standingVisualScale = playerVisual.localScale;
+            _standingVisualPosition = playerVisual.localPosition;
+        }
+        
+        private void FixedUpdate()
+        {
+            Vector3 nextPosition = rigidBody.position;
+            
+            UpdateLaneMovement(ref nextPosition);
+            UpdateVerticalMovement(ref nextPosition);
+            
+            rigidBody.MovePosition(nextPosition);
         }
 
-        private void OnDisable()
+        public void OnJump(InputAction.CallbackContext context)
         {
-            if (_stepCoroutine != null)
+            if (context.performed && _verticalState == VerticalState.Grounded)
             {
-                StopCoroutine(_stepCoroutine);
-                _stepCoroutine = null;
+                _verticalState = VerticalState.Jumping;
+                _jumpTime = 0f;
             }
         }
 
-        private void OnMove(InputAction.CallbackContext context)
+        public void OnCrouch(InputAction.CallbackContext context)
+        {
+            if (context.performed && _verticalState == VerticalState.Grounded)
+            {
+                _verticalState = VerticalState.Ducking;
+                _duckTime = 0f;
+                
+                bodyCollider.height = duckHeight;
+                bodyCollider.center = _standingCenter - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
+                
+                float scaleRatio = duckHeight / _standingHeight;
+
+                playerVisual.localScale = new Vector3(_standingVisualScale.x, _standingVisualScale.y * scaleRatio, _standingVisualScale.z);
+
+                playerVisual.localPosition = _standingVisualPosition - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
+            }
+        }
+
+        private void UpdateVerticalMovement(ref Vector3 position)
+        {
+            if (_verticalState == VerticalState.Jumping)
+            {
+                _jumpTime += Time.fixedDeltaTime;
+                float progress = Mathf.Clamp01(_jumpTime / jumpDuration);
+                
+                position.y = _groundY + 4f * jumpHeight * progress * (1f - progress);
+
+                if (progress >= 1f)
+                {
+                    position.y = _groundY;
+                    _verticalState = VerticalState.Grounded;
+                }
+            } else if (_verticalState == VerticalState.Ducking)
+            {
+                _duckTime += Time.fixedDeltaTime;
+
+                if (_duckTime >= duckDuration)
+                {
+                    bodyCollider.height = _standingHeight;
+                    bodyCollider.center = _standingCenter;
+                    
+                    playerVisual.localScale = _standingVisualScale;
+                    playerVisual.localPosition = _standingVisualPosition;
+                    
+                    _verticalState = VerticalState.Grounded;
+                }
+            }
+        }
+
+        public void OnMove(InputAction.CallbackContext context)
         {
             if (!context.performed) return;
             
@@ -83,40 +182,27 @@ namespace Player
                 return;
             }
 
-            float targetX = GetLanePosition(_currentLane);
-            
-            if (_stepCoroutine != null)
-            {
-                StopCoroutine(_stepCoroutine);
-            }
-
-            _stepCoroutine = StartCoroutine((Step(targetX)));
+            _laneStartX = rigidBody.position.x;
+            _targetLaneX = GetLanePosition(_currentLane);
+            _laneProgress = 0f;
+            _isChangingLane = true;
         }
-        
-        private IEnumerator Step(float targetX)
+
+        private void UpdateLaneMovement(ref Vector3 position)
         {
-            float startX = rigidBody.position.x;
-            float progress = 0f;
+            if (!_isChangingLane) return;
+            
+            _laneProgress += Time.fixedDeltaTime * moveSpeed;
 
-            while (progress < 1f)
+            float progress = Mathf.Clamp01(_laneProgress);
+            
+            position.x = Mathf.Lerp(_laneStartX, _targetLaneX, progress);
+
+            if (progress >= 1f)
             {
-                progress += Time.fixedDeltaTime * moveSpeed;
-                
-                Vector3 nextPosition = rigidBody.position;
-                
-                nextPosition.x = Mathf.Lerp(startX, targetX, Mathf.Clamp01(progress));
-                
-                rigidBody.MovePosition(nextPosition);
-
-                yield return new WaitForFixedUpdate();
+                position.x = _targetLaneX;
+                _isChangingLane = false;
             }
-            
-            Vector3 finalPosition = rigidBody.position;
-            finalPosition.x = targetX;
-            
-            rigidBody.MovePosition(finalPosition);
-            
-            _stepCoroutine = null;
         }
         
         private float GetLanePosition(int laneIndex)
