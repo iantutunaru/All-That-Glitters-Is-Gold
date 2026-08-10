@@ -1408,6 +1408,7 @@ MonoBehaviour:
   chunkParent: {fileID: 972397648}
   moveSpeed: 5
   despawnZ: -10
+  scoreManager: {fileID: 516767324}
 --- !u!114 &516767324
 MonoBehaviour:
   m_ObjectHideFlags: 0

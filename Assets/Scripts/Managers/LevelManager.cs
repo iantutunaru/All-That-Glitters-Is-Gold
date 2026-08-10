@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Pickup;
 using UnityEngine;
+using UnityEngine.Pool;
 
 namespace Managers
 {
@@ -21,7 +23,12 @@ namespace Managers
         [Tooltip("A chunk is removed once its End Point passes this Z position")]
         [SerializeField] private float despawnZ = -10f;
         
+        [Header("References")]
+        [SerializeField] private ScoreManager scoreManager;
+        
         private readonly Queue<Chunk.Chunk> _activeChunks = new Queue<Chunk.Chunk>();
+        private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _pools = new();
+        private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _owners = new();
         
         private Chunk.Chunk _lastChunk;
 
@@ -33,6 +40,7 @@ namespace Managers
                 return;
             }
 
+            CreatePools();
             SpawnInitialChunks();
         }
 
@@ -40,6 +48,36 @@ namespace Managers
         {
             MoveChunks();
             RemovePassedChunks();
+        }
+
+        private void CreatePools()
+        {
+            foreach (Chunk.Chunk prefab in chunkPrefabs)
+            {
+                ObjectPool<Chunk.Chunk> pool = null;
+
+                pool = new ObjectPool<Chunk.Chunk>(
+                    createFunc: () =>
+                    {
+                        Chunk.Chunk chunk = Instantiate(prefab, chunkParent);
+                        chunk.gameObject.SetActive(false);
+                        _owners.Add(chunk, pool);
+                        return chunk;
+                    },
+                    actionOnGet: null,
+                    actionOnRelease: chunk => chunk.gameObject.SetActive(false),
+                    actionOnDestroy: chunk =>
+                    {
+                        _owners.Remove(chunk);
+                        Destroy(chunk.gameObject);
+                    },
+                    collectionCheck: true,
+                    defaultCapacity: activeChunkCount,
+                    maxSize: activeChunkCount + 2
+                );
+                
+                _pools.Add(prefab, pool);
+            }
         }
 
         private void SpawnInitialChunks()
@@ -66,7 +104,15 @@ namespace Managers
             int randomIndex = Random.Range(0, chunkPrefabs.Length);
             Chunk.Chunk selectedPrefab = chunkPrefabs[randomIndex];
 
-            Chunk.Chunk newChunk = Instantiate(selectedPrefab, chunkParent);
+            if (!_pools.TryGetValue(selectedPrefab, out ObjectPool<Chunk.Chunk> pool))
+            {
+                Debug.LogError($"No pool was created for {selectedPrefab.name}", this);
+
+                enabled = false;
+                return null;
+            }
+
+            Chunk.Chunk newChunk = pool.Get();
             
             newChunk.PlaceStartAt(spawnPosition, spawnRotation);
 
@@ -76,12 +122,15 @@ namespace Managers
                                $"Spawn Z: {spawnPosition.z}, " +
                                $"End Point Z: {newChunk.EndPoint.position.z}. " +
                                "Check its Start Point, End Point and rotation.", newChunk);
-                
-                Destroy(newChunk.gameObject);
+
+                pool.Release(newChunk);
                 enabled = false;
 
                 return null;
             }
+            
+            newChunk.PrepareForUse(scoreManager);
+            newChunk.gameObject.SetActive(true);
             
             _activeChunks.Enqueue(newChunk);
             _lastChunk = newChunk;
@@ -122,8 +171,18 @@ namespace Managers
             Quaternion nextSpawnRotation = _lastChunk.EndPoint.rotation;
             
             Chunk.Chunk oldestChunk = _activeChunks.Dequeue();
-            
-            Destroy(oldestChunk.gameObject);
+
+            if (_owners.TryGetValue(oldestChunk, out ObjectPool<Chunk.Chunk> owingPool))
+            {
+                owingPool.Release(oldestChunk);
+            }
+            else
+            {
+                Debug.LogError($"No owning pool found for {oldestChunk.name}.", oldestChunk);
+                
+                enabled = false;
+                return;
+            }
             
             SpawnChunk(nextSpawnPosition, nextSpawnRotation);
         }

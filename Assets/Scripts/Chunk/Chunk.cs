@@ -1,3 +1,5 @@
+using Managers;
+using Pickup;
 using UnityEngine;
 
 namespace Chunk
@@ -12,6 +14,22 @@ namespace Chunk
         
         public Transform StartPoint => startPoint;
         public Transform EndPoint => endPoint;
+        
+        private CoinPickup[] _coinPickups;
+
+        private void Awake()
+        {
+            _coinPickups = GetComponentsInChildren<CoinPickup>(true);
+        }
+
+        public void PrepareForUse(ScoreManager scoreManager)
+        {
+            foreach (CoinPickup coin in _coinPickups)
+            {
+                coin.Initialize(scoreManager);
+                coin.gameObject.SetActive(true);
+            }
+        }
         
         public float ForwardLength
         {

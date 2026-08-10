@@ -34,6 +34,9 @@ namespace Pickup
             {
                 visual = transform;
             }
+            
+            _startingLocalPosition = visual.localPosition;
+            _startingLocalRotation = visual.localRotation;
         }
 
         protected virtual void OnEnable()
@@ -41,8 +44,8 @@ namespace Pickup
             _hasBeenCollected = false;
             _animationTime = 0f;
             
-            _startingLocalPosition = visual.localPosition;
-            _startingLocalRotation = visual.localRotation;
+            visual.localPosition = _startingLocalPosition;
+            visual.localRotation = _startingLocalRotation;
             
             _animationPhase = randomizeAnimationPhase ? Random.Range(0f, Mathf.PI * 2f) : 0f;
         }
@@ -94,8 +97,7 @@ namespace Pickup
 
         protected virtual void RemovePickup()
         {
-            // TO-DO: Can be replaced with object pool call in the future.
-            Destroy(gameObject);
+            gameObject.SetActive(false);
         }
     }
 }
