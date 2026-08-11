@@ -1,3 +1,4 @@
+using System;
 using Player;
 using TMPro;
 using UnityEngine;
@@ -31,16 +32,18 @@ namespace UI
             }
             
             playerHealth.HealthChanged += SetHealth;
-            
-            SetHealth(playerHealth.CurrentHealth);
-            
             scoreManager.ScoreChanged += SetScore;
+        }
+
+        private void Start()
+        {
+            SetHealth(playerHealth.CurrentHealth);
             SetScore(scoreManager.CurrentScore);
         }
 
         private void OnDisable()
         {
-            if (playerHealth == null)
+            if (playerHealth != null)
             {
                 playerHealth.HealthChanged -= SetHealth;
             }
@@ -58,6 +61,9 @@ namespace UI
 
         public void SetHealth(int currentHealth)
         {
+            Debug.Log($"{nameof(GameUI)}: {currentHealth} / {healthIcons.Length}");
+            
+            
             int clampedHealth = Mathf.Clamp(currentHealth, 0, healthIcons.Length);
 
             for (int i = 0; i < healthIcons.Length; i++)
