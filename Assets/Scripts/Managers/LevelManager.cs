@@ -7,7 +7,8 @@ namespace Managers
 {
     public class LevelManager : MonoBehaviour
     {
-        [Header("Chunk Setup")]
+        [Header("Chunk Setup")] 
+        [SerializeField] private Chunk.Chunk startingChunk;
         [SerializeField] private Chunk.Chunk[] chunkPrefabs;
 
         [Min(1)] 
@@ -29,7 +30,8 @@ namespace Managers
         private readonly Queue<Chunk.Chunk> _activeChunks = new Queue<Chunk.Chunk>();
         private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _pools = new();
         private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _owners = new();
-        
+
+        private Chunk.Chunk _startingChunkInstance;
         private Chunk.Chunk _lastChunk;
 
         private void Awake()
@@ -82,20 +84,24 @@ namespace Managers
 
         private void SpawnInitialChunks()
         {
-            Vector3 nextSpawnPosition = transform.position;
-            Quaternion nextSpawnRotation = transform.rotation;
+            _startingChunkInstance = Instantiate(startingChunk, chunkParent);
+            
+            _startingChunkInstance.PlaceStartAt(transform.position, transform.rotation);
+            
+            _startingChunkInstance.PrepareForUse(scoreManager);
+            _startingChunkInstance.gameObject.SetActive(true);
+            
+            _activeChunks.Enqueue(_startingChunkInstance);
+            _lastChunk = _startingChunkInstance;
 
-            for (int i = 0; i < activeChunkCount; i++)
+            for (int i = 1; i < activeChunkCount; i++)
             {
-                Chunk.Chunk newChunk = SpawnChunk(nextSpawnPosition, nextSpawnRotation);
+                Chunk.Chunk newChunk = SpawnChunk(_lastChunk.EndPoint.position, _lastChunk.EndPoint.rotation);
 
                 if (newChunk == null)
                 {
                     return;
                 }
-                
-                nextSpawnPosition = newChunk.EndPoint.position;
-                nextSpawnRotation = newChunk.EndPoint.rotation;
             }
         }
 
@@ -172,9 +178,13 @@ namespace Managers
             
             Chunk.Chunk oldestChunk = _activeChunks.Dequeue();
 
-            if (_owners.TryGetValue(oldestChunk, out ObjectPool<Chunk.Chunk> owingPool))
+            if (oldestChunk == _startingChunkInstance)
             {
-                owingPool.Release(oldestChunk);
+                Destroy(oldestChunk.gameObject);
+                _startingChunkInstance = null;
+            } else if (_owners.TryGetValue(oldestChunk, out ObjectPool<Chunk.Chunk> owningPool))
+            {
+                owningPool.Release(oldestChunk);
             }
             else
             {
@@ -189,6 +199,12 @@ namespace Managers
 
         private bool ValidateSetup()
         {
+            if (startingChunk == null || !startingChunk.IsConfigured || !startingChunk.ExtendsForward)
+            {
+                Debug.LogError($"LevelManager requires a valid starting chunk", this);
+                return false;
+            }
+            
             if (chunkPrefabs == null || chunkPrefabs.Length == 0)
             {
                 Debug.LogError("LevelManager requires at least one Chunk prefab.", this);

@@ -61,9 +61,6 @@ namespace UI
 
         public void SetHealth(int currentHealth)
         {
-            Debug.Log($"{nameof(GameUI)}: {currentHealth} / {healthIcons.Length}");
-            
-            
             int clampedHealth = Mathf.Clamp(currentHealth, 0, healthIcons.Length);
 
             for (int i = 0; i < healthIcons.Length; i++)
