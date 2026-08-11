@@ -8,15 +8,16 @@ namespace Pickup
         [Tooltip("The model that floats and rotates. Preferably a child of this object.")]
         [SerializeField] private Transform visual;
 
-        [Header("Floating")] [Min(0f)] 
+        [Header("Floating")] 
+        [Min(0f)] 
         [SerializeField] private float bobHeight = 0.25f;
-
-        [Min(0f)] [Tooltip("Number of complete up-and-down movements per second.")] 
+        [Min(0f)] 
+        [Tooltip("Number of complete up-and-down movements per second.")] 
         [SerializeField] private float bobFrequency = 1f;
-
         [SerializeField] private bool randomizeAnimationPhase = true;
 
-        [Header("Rotation")] [Tooltip("Rotation speed in degrees per second.")] 
+        [Header("Rotation")] 
+        [Tooltip("Rotation speed in degrees per second.")] 
         [SerializeField] private float rotationSpeed = 90f;
         
         private const string PlayerTag = "Player";
