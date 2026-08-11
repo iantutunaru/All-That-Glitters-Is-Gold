@@ -486,7 +486,7 @@ Transform:
   m_GameObject: {fileID: 166589459}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 75}
+  m_LocalPosition: {x: 0, y: -5, z: 75}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1438,10 +1438,11 @@ MonoBehaviour:
   chunkPrefabs:
   - {fileID: 6480513098878302042, guid: a7625078d76badf468304c42dff538e6, type: 3}
   - {fileID: 3511743091722408433, guid: 278ec9d476465144ca509c8b42c70eca, type: 3}
+  - {fileID: 1207355844840927401, guid: 98eb28fd03bf3b04f9f479da9c0e87fb, type: 3}
   activeChunkCount: 10
   chunkParent: {fileID: 972397648}
   moveSpeed: 5
-  despawnZ: -10
+  despawnZ: -20
   scoreManager: {fileID: 516767324}
 --- !u!114 &516767324
 MonoBehaviour:
