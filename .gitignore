@@ -105,3 +105,7 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# 3rd Party Assets not for distribution
+Assets/Imports/3rd Party.meta
+/Assets/Imports/3rd Party
