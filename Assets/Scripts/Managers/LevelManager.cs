@@ -16,10 +16,9 @@ namespace Managers
         
         [Tooltip("Optional parent for spawned chunks.")]
         [SerializeField] private Transform chunkParent;
-        
-        [Header("Movement")]
-        [Min(0f)]
-        [SerializeField] private float moveSpeed = 5f;
+
+        [Header("Movement")] 
+        [SerializeField] private RunSpeedController runSpeed;
 
         [Tooltip("A chunk is removed once its End Point passes this Z position")]
         [SerializeField] private float despawnZ = -10f;
@@ -30,7 +29,11 @@ namespace Managers
         private readonly Queue<Chunk.Chunk> _activeChunks = new Queue<Chunk.Chunk>();
         private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _pools = new();
         private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _owners = new();
+        private readonly List<Chunk.Chunk> _validPrefabs = new();
 
+        private Chunk.Chunk _lastSelectedPrefab;
+        private Chunk.Chunk.LaneMask _reachableLanes = Chunk.Chunk.LaneMask.All;
+        
         private Chunk.Chunk _startingChunkInstance;
         private Chunk.Chunk _lastChunk;
 
@@ -94,6 +97,9 @@ namespace Managers
             _activeChunks.Enqueue(_startingChunkInstance);
             _lastChunk = _startingChunkInstance;
 
+            _reachableLanes = startingChunk.FreeLanes;
+            _lastSelectedPrefab = startingChunk;
+
             for (int i = 1; i < activeChunkCount; i++)
             {
                 Chunk.Chunk newChunk = SpawnChunk(_lastChunk.EndPoint.position, _lastChunk.EndPoint.rotation);
@@ -107,8 +113,13 @@ namespace Managers
 
         private Chunk.Chunk SpawnChunk(Vector3 spawnPosition, Quaternion spawnRotation)
         {
-            int randomIndex = Random.Range(0, chunkPrefabs.Length);
-            Chunk.Chunk selectedPrefab = chunkPrefabs[randomIndex];
+            Chunk.Chunk selectedPrefab = SelectNextPrefab();
+
+            if (selectedPrefab == null)
+            {
+                enabled = false;
+                return null;
+            }
 
             if (!_pools.TryGetValue(selectedPrefab, out ObjectPool<Chunk.Chunk> pool))
             {
@@ -141,12 +152,46 @@ namespace Managers
             _activeChunks.Enqueue(newChunk);
             _lastChunk = newChunk;
             
+            _lastSelectedPrefab = selectedPrefab;
+            _reachableLanes = selectedPrefab.FreeLanes;
+            
             return newChunk;
+        }
+
+        private Chunk.Chunk SelectNextPrefab()
+        {
+            _validPrefabs.Clear();
+
+            foreach (Chunk.Chunk prefab in chunkPrefabs)
+            {
+                if (prefab == null || prefab == _lastSelectedPrefab)
+                {
+                    continue;
+                }
+
+                bool sharesSafeLane = (_reachableLanes & prefab.FreeLanes) != Chunk.Chunk.LaneMask.None;
+
+                if (sharesSafeLane)
+                {
+                    _validPrefabs.Add(prefab);
+                }
+            }
+
+            if (_validPrefabs.Count == 0)
+            {
+                Debug.LogError($"No valid chunk can follow `{_lastSelectedPrefab.name}`. " +
+                $"Previous free lanes: {_reachableLanes}", this);
+                
+                return null;
+            }
+            
+            int index = Random.Range(0, _validPrefabs.Count);
+            return _validPrefabs[index];
         }
 
         private void MoveChunks()
         {
-            float moveDistance = moveSpeed * Time.deltaTime;
+            float moveDistance = runSpeed.CurrentSpeed * Time.deltaTime;
 
             foreach (Chunk.Chunk chunk in _activeChunks)
             {

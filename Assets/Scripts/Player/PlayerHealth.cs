@@ -14,6 +14,7 @@ namespace Player
     
         public int CurrentHealth { get; private set; }
         public int MaxHealth => maxHealth;
+        public event Action<int> Damaged;
 
         private void Awake()
         {
@@ -26,9 +27,13 @@ namespace Player
             {
                 return;
             }
-        
+            
+            int previousHealth = CurrentHealth;
             CurrentHealth = Mathf.Max(CurrentHealth - damage, 0);
 
+            int appliedDamage = previousHealth - CurrentHealth;
+            
+            Damaged?.Invoke(appliedDamage);
             HealthChanged?.Invoke(CurrentHealth);
 
             if (CurrentHealth == 0)

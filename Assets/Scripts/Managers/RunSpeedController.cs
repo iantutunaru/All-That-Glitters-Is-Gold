@@ -1,0 +1,56 @@
+using Player;
+using UnityEngine;
+
+namespace Managers
+{
+    public class RunSpeedController : MonoBehaviour
+    {
+        [Header("Speed")]
+        [Min(5f)]
+        [SerializeField] private float startingSpeed = 5f;
+        
+        [Min(5f)]
+        [SerializeField] private float minimumSpeed = 5f;
+        
+        [Min(10f)]
+        [SerializeField] private float maximumSpeed = 12f;
+        
+        [Tooltip("Speed gained per second.")]
+        [Min(0.1f)]
+        [SerializeField] private float acceleration = 0.15f;
+        
+        [Tooltip("Speed lost for each point of damage.")]
+        [Min(0.1f)]
+        [SerializeField] private float damageSlowdown = 2f;
+        
+        [Header("References")]
+        [SerializeField] private PlayerHealth playerHealth;
+        
+        public float CurrentSpeed { get; private set; }
+
+        private void Awake()
+        {
+            CurrentSpeed = Mathf.Clamp(startingSpeed, minimumSpeed, maximumSpeed);
+        }
+
+        private void OnEnable()
+        {
+            playerHealth.Damaged += HandleDamage;
+        }
+
+        private void OnDisable()
+        {
+            playerHealth.Damaged -= HandleDamage;
+        }
+
+        private void Update()
+        {
+            CurrentSpeed = Mathf.MoveTowards(CurrentSpeed, maximumSpeed, acceleration * Time.deltaTime);
+        }
+
+        private void HandleDamage(int damage)
+        {
+            CurrentSpeed = Mathf.Max(minimumSpeed, CurrentSpeed - damageSlowdown * damage);
+        }
+    }
+}

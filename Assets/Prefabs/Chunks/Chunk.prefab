@@ -47,6 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68d8ffbe20caeda418fcc6dd8bb7e9e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Chunk
+  freeLanes: -1
   startPoint: {fileID: 5792394854411258993}
   endPoint: {fileID: 7508363462085856157}
 --- !u!65 &166229115323716481

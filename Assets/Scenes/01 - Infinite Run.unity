@@ -1436,12 +1436,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   startingChunk: {fileID: 3405203349592442340, guid: 983e063e6710f95479d3ef4839cfd520, type: 3}
   chunkPrefabs:
-  - {fileID: 6480513098878302042, guid: a7625078d76badf468304c42dff538e6, type: 3}
-  - {fileID: 3511743091722408433, guid: 278ec9d476465144ca509c8b42c70eca, type: 3}
+  - {fileID: 8583176823519931444, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
+  - {fileID: 1207355844840927401, guid: eb837325132350846912f43309c43dce, type: 3}
   - {fileID: 1207355844840927401, guid: 98eb28fd03bf3b04f9f479da9c0e87fb, type: 3}
+  - {fileID: 3511743091722408433, guid: 278ec9d476465144ca509c8b42c70eca, type: 3}
+  - {fileID: 3511743091722408433, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
+  - {fileID: 4959985206260807411, guid: 928342c88ce0e6745a4295c89c1e97e7, type: 3}
   activeChunkCount: 10
   chunkParent: {fileID: 972397648}
-  moveSpeed: 5
+  runSpeed: {fileID: 1824569841}
   despawnZ: -20
   scoreManager: {fileID: 516767324}
 --- !u!114 &516767324
@@ -3878,6 +3881,7 @@ GameObject:
   - component: {fileID: 1824569840}
   - component: {fileID: 1824569839}
   - component: {fileID: 1824569838}
+  - component: {fileID: 1824569841}
   m_Layer: 0
   m_Name: Controllers
   m_TagString: Untagged
@@ -3932,6 +3936,24 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1824569841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824569837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab18322fe6d77114f9ae0e1dc889ef1e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Managers.RunSpeedController
+  startingSpeed: 5
+  minimumSpeed: 5
+  maximumSpeed: 12
+  acceleration: 0.15
+  damageSlowdown: 2
+  playerHealth: {fileID: 2050891029}
 --- !u!1 &1890410070
 GameObject:
   m_ObjectHideFlags: 0

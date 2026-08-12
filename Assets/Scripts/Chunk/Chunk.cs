@@ -6,7 +6,8 @@ namespace Chunk
 {
     public class Chunk : MonoBehaviour
     {
-        private const float MinimumForwardLength = 0.01f;
+        [Header("Navigation")]
+        [SerializeField] private LaneMask freeLanes = LaneMask.All;
         
         [Header("Connection Points")]
         [SerializeField] private Transform startPoint;
@@ -14,7 +15,19 @@ namespace Chunk
         
         public Transform StartPoint => startPoint;
         public Transform EndPoint => endPoint;
+        public LaneMask FreeLanes => freeLanes & LaneMask.All;
+
+        [System.Flags]
+        public enum LaneMask
+        {
+            None = 0,
+            Left = 1 << 0,
+            Middle = 1 << 1,
+            Right = 1 << 2,
+            All = Left | Middle | Right
+        }
         
+        private const float MinimumForwardLength = 0.01f;
         private CoinPickup[] _coinPickups;
 
         private void Awake()

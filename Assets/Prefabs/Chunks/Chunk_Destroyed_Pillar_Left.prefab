@@ -298,7 +298,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 92607728394692157, guid: a7625078d76badf468304c42dff538e6, type: 3}
       propertyPath: m_Name
-      value: Chunk_Pillar_Gate
+      value: Chunk_Destroyed_Pillar_Left
       objectReference: {fileID: 0}
     - target: {fileID: 2238882631360958068, guid: a7625078d76badf468304c42dff538e6, type: 3}
       propertyPath: m_LocalRotation.w
@@ -351,6 +351,10 @@ PrefabInstance:
     - target: {fileID: 2584072476992395420, guid: a7625078d76badf468304c42dff538e6, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6480513098878302042, guid: a7625078d76badf468304c42dff538e6, type: 3}
+      propertyPath: freeLanes
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
