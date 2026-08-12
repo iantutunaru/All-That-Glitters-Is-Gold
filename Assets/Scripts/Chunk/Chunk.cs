@@ -29,10 +29,12 @@ namespace Chunk
         
         private const float MinimumForwardLength = 0.01f;
         private CoinPickup[] _coinPickups;
+        private Pickup.Pickup[] _pickups;
 
         private void Awake()
         {
             _coinPickups = GetComponentsInChildren<CoinPickup>(true);
+            _pickups = GetComponentsInChildren<Pickup.Pickup>(true);
         }
 
         public void PrepareForUse(ScoreManager scoreManager)
@@ -41,6 +43,11 @@ namespace Chunk
             {
                 coin.Initialize(scoreManager);
                 coin.gameObject.SetActive(true);
+            }
+
+            foreach (Pickup.Pickup pickup in _pickups)
+            {
+                pickup.gameObject.SetActive(true);
             }
         }
         
