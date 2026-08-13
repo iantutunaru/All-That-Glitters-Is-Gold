@@ -22,12 +22,29 @@ namespace Managers
         [Tooltip("Speed lost for each point of damage.")]
         [Min(0.1f)]
         [SerializeField] private float damageSlowdown = 2f;
+
+        [Header("Animation")] 
+        [Range(1f, 2f)] 
+        [SerializeField] private float maximumAnimationMultiplier = 1.4f;
         
         [Header("References")]
         [SerializeField] private PlayerHealth playerHealth;
         
         public float CurrentSpeed { get; private set; }
-
+        
+        public float AnimationSpeedMultiplier
+        {
+            get
+            {
+                float speedProgress = Mathf.InverseLerp(
+                    startingSpeed,
+                    maximumSpeed,
+                    CurrentSpeed);
+                
+                return Mathf.Lerp(1f, maximumAnimationMultiplier, speedProgress);
+            }
+        }
+        
         private void Awake()
         {
             CurrentSpeed = Mathf.Clamp(startingSpeed, minimumSpeed, maximumSpeed);

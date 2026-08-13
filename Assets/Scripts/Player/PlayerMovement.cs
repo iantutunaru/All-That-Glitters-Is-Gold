@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Managers;
 
 namespace Player
 {
@@ -23,7 +24,9 @@ namespace Player
         [SerializeField] private Rigidbody rigidBody;
         [SerializeField] private Transform playerVisual;
         [SerializeField] private CapsuleCollider bodyCollider;
-
+        [SerializeField] private Animator playerAnimator;
+        [SerializeField] private RunSpeedController runSpeed;
+        
         [Header("Jump")] 
         [SerializeField] private float jumpHeight = 2f;
         [SerializeField] private float jumpDuration = 0.75f;
@@ -38,7 +41,11 @@ namespace Player
             Jumping,
             Ducking
         }
-
+        
+        private static readonly int isJumpingHash = Animator.StringToHash("isJumping");
+        private static readonly int isSlidingHash = Animator.StringToHash("isSliding");
+        private static readonly int RunSpeedHash = Animator.StringToHash("runSpeedMultiplier");
+        
         private VerticalState _verticalState;
         private float _groundY;
         private float _jumpTime;
@@ -78,6 +85,16 @@ namespace Player
             _standingVisualScale = playerVisual.localScale;
             _standingVisualPosition = playerVisual.localPosition;
         }
+
+        private void Update()
+        {
+            if (runSpeed == null)
+            {
+                return;
+            }
+            
+            playerAnimator.SetFloat(RunSpeedHash, runSpeed.AnimationSpeedMultiplier, 0.1f, Time.deltaTime);
+        }
         
         private void FixedUpdate()
         {
@@ -93,7 +110,7 @@ namespace Player
         {
             if (context.performed && _verticalState == VerticalState.Grounded)
             {
-                _verticalState = VerticalState.Jumping;
+                SetVerticalState(VerticalState.Jumping);
                 _jumpTime = 0f;
             }
         }
@@ -102,17 +119,11 @@ namespace Player
         {
             if (context.performed && _verticalState == VerticalState.Grounded)
             {
-                _verticalState = VerticalState.Ducking;
+                SetVerticalState(VerticalState.Ducking);
                 _duckTime = 0f;
                 
                 bodyCollider.height = duckHeight;
                 bodyCollider.center = _standingCenter - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
-                
-                float scaleRatio = duckHeight / _standingHeight;
-
-                playerVisual.localScale = new Vector3(_standingVisualScale.x, _standingVisualScale.y * scaleRatio, _standingVisualScale.z);
-
-                playerVisual.localPosition = _standingVisualPosition - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
             }
         }
 
@@ -128,7 +139,7 @@ namespace Player
                 if (progress >= 1f)
                 {
                     position.y = _groundY;
-                    _verticalState = VerticalState.Grounded;
+                    SetVerticalState(VerticalState.Grounded);
                 }
             } else if (_verticalState == VerticalState.Ducking)
             {
@@ -142,9 +153,18 @@ namespace Player
                     playerVisual.localScale = _standingVisualScale;
                     playerVisual.localPosition = _standingVisualPosition;
                     
-                    _verticalState = VerticalState.Grounded;
+                    SetVerticalState(VerticalState.Grounded);
                 }
             }
+        }
+
+        private void SetVerticalState(VerticalState state)
+        {
+            _verticalState = state;
+            
+            playerAnimator.SetBool(isJumpingHash, state == VerticalState.Jumping);
+            
+            playerAnimator.SetBool(isSlidingHash, state == VerticalState.Ducking);
         }
 
         public void OnMove(InputAction.CallbackContext context)
