@@ -3963,6 +3963,7 @@ MonoBehaviour:
   maximumSpeed: 12
   acceleration: 0.15
   damageSlowdown: 2
+  maximumAnimationMultiplier: 1.4
   playerHealth: {fileID: 2050891029}
 --- !u!1 &1890410070
 GameObject:
@@ -4513,6 +4514,20 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2050891036
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964503764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d6cf6949ba14eb4781f2348db32ecd6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerDamageAnimation
+  playerHealth: {fileID: 2050891029}
+  playerAnimator: {fileID: 2050891030}
 --- !u!1 &2078145961
 GameObject:
   m_ObjectHideFlags: 0
@@ -10385,6 +10400,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       insertIndex: 4
       addedObject: {fileID: 2050891030}
+    - targetCorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2050891036}
   m_SourcePrefab: {fileID: 100100000, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
 --- !u!1 &4585931187451804857
 GameObject:

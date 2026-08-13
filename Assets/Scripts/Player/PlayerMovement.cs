@@ -42,9 +42,11 @@ namespace Player
             Ducking
         }
         
-        private static readonly int isJumpingHash = Animator.StringToHash("isJumping");
-        private static readonly int isSlidingHash = Animator.StringToHash("isSliding");
+        private static readonly int IsJumpingHash = Animator.StringToHash("isJumping");
+        private static readonly int IsSlidingHash = Animator.StringToHash("isSliding");
         private static readonly int RunSpeedHash = Animator.StringToHash("runSpeedMultiplier");
+        private static readonly int StrafeLeftHash = Animator.StringToHash("strafeLeft");
+        private static readonly int StrafeRightHash = Animator.StringToHash("strafeRight");
         
         private VerticalState _verticalState;
         private float _groundY;
@@ -162,9 +164,9 @@ namespace Player
         {
             _verticalState = state;
             
-            playerAnimator.SetBool(isJumpingHash, state == VerticalState.Jumping);
+            playerAnimator.SetBool(IsJumpingHash, state == VerticalState.Jumping);
             
-            playerAnimator.SetBool(isSlidingHash, state == VerticalState.Ducking);
+            playerAnimator.SetBool(IsSlidingHash, state == VerticalState.Ducking);
         }
 
         public void OnMove(InputAction.CallbackContext context)
@@ -201,11 +203,32 @@ namespace Player
             {
                 return;
             }
+            
+            PlayLaneChangeAnimation(movementDirection);
 
             _laneStartX = rigidBody.position.x;
             _targetLaneX = GetLanePosition(_currentLane);
             _laneProgress = 0f;
             _isChangingLane = true;
+        }
+
+        private void PlayLaneChangeAnimation(int direction)
+        {
+            if (_verticalState == VerticalState.Ducking)
+            {
+                return;
+            }
+
+            if (direction < 0)
+            {
+                playerAnimator.ResetTrigger(StrafeRightHash);
+                playerAnimator.SetTrigger(StrafeLeftHash);
+            }
+            else
+            {
+                playerAnimator.ResetTrigger(StrafeLeftHash);
+                playerAnimator.SetTrigger(StrafeRightHash);
+            }
         }
 
         private void UpdateLaneMovement(ref Vector3 position)
