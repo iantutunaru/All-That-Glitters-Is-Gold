@@ -82,7 +82,7 @@ GameObject:
   - component: {fileID: 534448603120746042}
   - component: {fileID: 534448603117354522}
   - component: {fileID: 534448603118320858}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Cave_Curved_01_DoubleSided (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,7 +172,7 @@ GameObject:
   - component: {fileID: 827005598841547272}
   - component: {fileID: 827005598838155816}
   - component: {fileID: 827005598839122152}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Tiles_07
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -262,7 +262,7 @@ GameObject:
   - component: {fileID: 1528148658490707655}
   - component: {fileID: 1528148658491510503}
   - component: {fileID: 1528148658492607527}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Tiles_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -352,7 +352,7 @@ GameObject:
   - component: {fileID: 1925509705617253018}
   - component: {fileID: 1925509705616483002}
   - component: {fileID: 1925509705615483002}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Cave_Curved_01_DoubleSided
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -442,7 +442,7 @@ GameObject:
   - component: {fileID: 2238882631360958068}
   - component: {fileID: 2238882631363825236}
   - component: {fileID: 2238882631362727060}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Cave_Roof_01_DoubleSided
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -532,7 +532,7 @@ GameObject:
   - component: {fileID: 5735070561537879055}
   - component: {fileID: 5993983293456078316}
   - component: {fileID: 3706753194201954705}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Tiles_08 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -622,7 +622,7 @@ GameObject:
   - component: {fileID: 313300115412481507}
   - component: {fileID: 7554417175757163384}
   - component: {fileID: 4183301138871122039}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Tiles_08 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -712,7 +712,7 @@ GameObject:
   - component: {fileID: 6040124258529726936}
   - component: {fileID: 2363576827562306364}
   - component: {fileID: 6020633466091041029}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Tiles_07 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -862,7 +862,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 65013808043744279}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Model
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -904,7 +904,7 @@ GameObject:
   - component: {fileID: 2379246686512024691}
   - component: {fileID: 4654232420330807316}
   - component: {fileID: 2642806939698545306}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: SM_Env_Tiles_08 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

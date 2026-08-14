@@ -102,6 +102,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Rock_Medium
       objectReference: {fileID: 0}
+    - target: {fileID: 3173824068216506276, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
+      propertyPath: m_Size.x
+      value: 2.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173824068216506276, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
+      propertyPath: m_Size.y
+      value: 1.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173824068216506276, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
+      propertyPath: m_Size.z
+      value: 1.9
+      objectReference: {fileID: 0}
+    - target: {fileID: 3173824068216506276, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
+      propertyPath: m_Center.y
+      value: 0.35
+      objectReference: {fileID: 0}
     - target: {fileID: 4150865052359486843, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
       propertyPath: m_Size.x
       value: 2

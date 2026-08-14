@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5821793383021840567}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Obstacles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -77,6 +77,18 @@ PrefabInstance:
     - target: {fileID: 3005927405766524466, guid: 67c76dd18f68cbe44b92f636518c406b, type: 3}
       propertyPath: m_Name
       value: Barrier_Column_Half
+      objectReference: {fileID: 0}
+    - target: {fileID: 3005927405766524466, guid: 67c76dd18f68cbe44b92f636518c406b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5887690698072918892, guid: 67c76dd18f68cbe44b92f636518c406b, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6007539005266438575, guid: 67c76dd18f68cbe44b92f636518c406b, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 8990600134883515967, guid: 67c76dd18f68cbe44b92f636518c406b, type: 3}
       propertyPath: m_LocalScale.x
@@ -280,10 +292,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Barrier_Tall (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2491986165816697429, guid: 68c7198267217e846afb160abc7f8cb6, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5120020598529212540, guid: 68c7198267217e846afb160abc7f8cb6, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5120020598531481276, guid: 68c7198267217e846afb160abc7f8cb6, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 1a64cf0a23f83924f9debcb452685f6f, type: 2}
+    - target: {fileID: 6376380049055528392, guid: 68c7198267217e846afb160abc7f8cb6, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8639984405901574744, guid: 68c7198267217e846afb160abc7f8cb6, type: 3}
       propertyPath: m_LocalScale.x
       value: 2.5
