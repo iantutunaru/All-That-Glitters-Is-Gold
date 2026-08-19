@@ -20,6 +20,13 @@ namespace Managers
         [SerializeField] private Button tryAgainButton;
         [SerializeField] private Button exitButton;
 
+        [Header("Audio")]
+        [SerializeField] private AudioManager audioManager;
+        [SerializeField] private AudioClip gameOverSound;
+        
+        [Range(0f, 1f)] 
+        [SerializeField] private float gameOverVolume = 0.8f;
+        
         private bool _scoreBanked;
         
         private void OnEnable()
@@ -38,6 +45,7 @@ namespace Managers
             BankRunScore();
             
             gameOverUI.SetActive(true);
+            audioManager.PlaySfx(gameOverSound, gameOverVolume);
             tryAgainButton.Select();
         }
 
@@ -51,9 +59,5 @@ namespace Managers
             _scoreBanked = true;
             playerProgress.AddCurrency(scoreManager.CurrentScore);
         }
-
-        private void Restart() => gameFlow.Restart();
-
-        private void Exit() => gameFlow.Exit();
     }
 }

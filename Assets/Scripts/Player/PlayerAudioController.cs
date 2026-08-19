@@ -24,6 +24,11 @@ namespace Player
         
         private void PlayDamageSound(int damage)
         {
+            if (playerHealth.CurrentHealth <= 0)
+            {
+                return;
+            }
+            
             audioManager.PlaySfx(damageSound, damageVolume);
         }
     }

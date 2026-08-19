@@ -852,11 +852,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!1 &226089762 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-  m_PrefabInstance: {fileID: 4557366946122288908}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &239318434
 GameObject:
   m_ObjectHideFlags: 0
@@ -7804,6 +7799,9 @@ MonoBehaviour:
   gameOverUI: {fileID: 1758543841}
   tryAgainButton: {fileID: 153932048}
   exitButton: {fileID: 952604124}
+  audioManager: {fileID: 516767326}
+  gameOverSound: {fileID: 8300000, guid: f120d15190f1b5b4bbc49a3807cd6bf6, type: 3}
+  gameOverVolume: 0.8
 --- !u!4 &1824569840
 Transform:
   m_ObjectHideFlags: 0
@@ -9472,28 +9470,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7139324562856997627, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
   m_PrefabInstance: {fileID: 4557366946122288908}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226089762}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d6ea8048e541b5429752e20d3a65ebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
---- !u!114 &2050891039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226089762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83909b09bb1344348a9967dd33b4452b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerAudioController
-  playerHealth: {fileID: 2050891029}
-  audioManager: {fileID: 516767326}
-  damageSound: {fileID: 8300000, guid: 5d971884b6b242f49ae078f0ebea952c, type: 3}
-  damageVolume: 0.5
 --- !u!1 &2052159821
 GameObject:
   m_ObjectHideFlags: 0
@@ -14791,6 +14773,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+      propertyPath: audioManager
+      value: 
+      objectReference: {fileID: 516767326}
     - target: {fileID: 6556843964006503161, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       propertyPath: playerProgress
       value: 
@@ -14850,10 +14836,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2050891039}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
