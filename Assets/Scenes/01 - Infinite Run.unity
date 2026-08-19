@@ -2918,6 +2918,7 @@ GameObject:
   - component: {fileID: 889556690}
   - component: {fileID: 889556692}
   - component: {fileID: 889556691}
+  - component: {fileID: 889556693}
   m_Layer: 5
   m_Name: Skin Shop
   m_TagString: Untagged
@@ -2989,6 +2990,32 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &889556693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 889556689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 968df839dc48b8c449037e60359316fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.SkinShopUI
+  playerProgress: {fileID: 558730215}
+  skins:
+  - {fileID: 11400000, guid: 1b8f7c7c734795b4ebb71d570b75f197, type: 2}
+  - {fileID: 11400000, guid: 807cabaf199993949b6af14d49aabf31, type: 2}
+  - {fileID: 11400000, guid: addbbee7973df0646b5dbd4df7b0a0b4, type: 2}
+  - {fileID: 11400000, guid: c6ca38a1ddb526d45acd47a9d13a44ed, type: 2}
+  balanceValue: {fileID: 1686558368}
+  skinIcon: {fileID: 1093489537}
+  skinName: {fileID: 1978020319}
+  priceText: {fileID: 316028513}
+  actionText: {fileID: 435342357}
+  previousButton: {fileID: 2052159824}
+  nextButton: {fileID: 84011734}
+  actionButton: {fileID: 515398451}
 --- !u!1 &933942512
 GameObject:
   m_ObjectHideFlags: 0
