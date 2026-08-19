@@ -10,6 +10,9 @@ namespace Managers
         [SerializeField] private AudioSource sfxSource;
         [SerializeField] private AudioSource uiSource;
         [SerializeField] private AudioMixer audioMixer;
+        
+        [Header("Music")]
+        [SerializeField] private AudioClip startingMusic;
 
         private const string MasterParameter = "MasterVolume";
         private const string MusicParameter = "MusicVolume";
@@ -18,6 +21,10 @@ namespace Managers
         private const string MasterPreference = "Audio.Master";
         private const string MusicPreference = "Audio.Music";
         private const string SfxPreference = "Audio.SFX";
+        
+        private const float DefaultMasterVolume = 1.0f;
+        private const float DefaultMusicVolume = 0.5f;
+        private const float DefaultSfxVolume = 0.8f;
 
         private const float MinimumDecibels = -80f;
         
@@ -27,9 +34,18 @@ namespace Managers
 
         private void Awake()
         {
-            SetMasterVolume(PlayerPrefs.GetFloat(MasterPreference, 1f));
-            SetMusicVolume(PlayerPrefs.GetFloat(MusicPreference, 1f));
-            SetSfxVolume(PlayerPrefs.GetFloat(SfxPreference, 1f));
+            float master =  PlayerPrefs.GetFloat(MasterParameter, DefaultMasterVolume);
+            float music =  PlayerPrefs.GetFloat(MusicParameter, DefaultMusicVolume);
+            float sfx =  PlayerPrefs.GetFloat(SfxParameter, DefaultSfxVolume);
+            
+            SetMasterVolume(master);
+            SetMusicVolume(music);
+            SetSfxVolume(sfx);
+        }
+
+        private void Start()
+        {
+            PlayMusic(startingMusic);
         }
 
         public void SaveSettings()

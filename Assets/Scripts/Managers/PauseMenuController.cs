@@ -44,6 +44,7 @@ namespace Managers
             if (!gameFlow.Pause())
                 return;
 
+            ShowMainMenu();
             pauseMenu.SetActive(true);
             resumeButton.Select();
         }
