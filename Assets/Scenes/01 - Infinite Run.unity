@@ -4002,6 +4002,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.GameOverManager
   gameFlow: {fileID: 516767325}
+  scoreManager: {fileID: 516767324}
+  playerProgress: {fileID: 558730215}
   playerHealth: {fileID: 2050891029}
   gameOverUI: {fileID: 1758543841}
   tryAgainButton: {fileID: 153932048}
