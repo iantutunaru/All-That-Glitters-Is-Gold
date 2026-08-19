@@ -10,6 +10,8 @@ namespace Managers
         [Header("UI references")]
         [SerializeField] private GameObject pauseMenu;
         [SerializeField] private Button resumeButton;
+        [SerializeField] private GameObject mainContainer;
+        [SerializeField] private GameObject audioOptionsContainer;
         
         public void TogglePause()
         {
@@ -23,6 +25,18 @@ namespace Managers
                     Resume();
                     break;
             }
+        }
+
+        public void ShowAudioOptions()
+        {
+            mainContainer.SetActive(false);
+            audioOptionsContainer.SetActive(true);
+        }
+
+        public void ShowMainMenu()
+        {
+            audioOptionsContainer.SetActive(false);
+            mainContainer.SetActive(true);
         }
         
         public void OpenPauseMenu()

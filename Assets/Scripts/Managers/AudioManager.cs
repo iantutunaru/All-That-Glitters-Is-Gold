@@ -32,6 +32,11 @@ namespace Managers
             SetSfxVolume(PlayerPrefs.GetFloat(SfxPreference, 1f));
         }
 
+        public void SaveSettings()
+        {
+            PlayerPrefs.Save();
+        }
+
         public void SetMasterVolume(float volume)
         {
             MasterVolume = Mathf.Clamp01(volume);
