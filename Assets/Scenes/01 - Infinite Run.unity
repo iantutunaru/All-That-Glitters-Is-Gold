@@ -124,11 +124,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2616828276610726505, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
   m_PrefabInstance: {fileID: 4557366946122288908}
   m_PrefabAsset: {fileID: 0}
---- !u!137 &50886183 stripped
-SkinnedMeshRenderer:
-  m_CorrespondingSourceObject: {fileID: 7016819481195247088, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-  m_PrefabInstance: {fileID: 4557366946122288908}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &84011731
 GameObject:
   m_ObjectHideFlags: 0
@@ -856,11 +851,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
---- !u!1 &226089762 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-  m_PrefabInstance: {fileID: 4557366946122288908}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &239318434
 GameObject:
   m_ObjectHideFlags: 0
@@ -2041,7 +2031,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 515398452}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 889556693}
+        m_TargetAssemblyTypeName: UI.SkinShopUI, Assembly-CSharp
+        m_MethodName: UseSelectedSkin
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &515398452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6337,31 +6339,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7139324562856997627, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
   m_PrefabInstance: {fileID: 4557366946122288908}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226089762}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d6ea8048e541b5429752e20d3a65ebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
---- !u!114 &2050891037
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 226089762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4bd63ab6b77267b47acfd8871b594080, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Skins.PlayerSkin
-  playerProgress: {fileID: 558730215}
-  skins:
-  - {fileID: 11400000, guid: 1b8f7c7c734795b4ebb71d570b75f197, type: 2}
-  - {fileID: 11400000, guid: 807cabaf199993949b6af14d49aabf31, type: 2}
-  - {fileID: 11400000, guid: addbbee7973df0646b5dbd4df7b0a0b4, type: 2}
-  - {fileID: 11400000, guid: c6ca38a1ddb526d45acd47a9d13a44ed, type: 2}
-  characterRenderer: {fileID: 50886183}
 --- !u!1 &2052159821
 GameObject:
   m_ObjectHideFlags: 0
@@ -11501,6 +11484,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 6556843964006503161, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+      propertyPath: playerProgress
+      value: 
+      objectReference: {fileID: 558730215}
     - target: {fileID: 7311676795059889110, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       propertyPath: m_ActionEvents.Array.data[19].m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -11556,10 +11543,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2050891037}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

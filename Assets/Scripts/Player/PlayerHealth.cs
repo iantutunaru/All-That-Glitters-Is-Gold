@@ -11,10 +11,19 @@ namespace Player
     
         [Min(1)] 
         [SerializeField] private int maxHealth = 3;
+
+        [Header("Invincibility")] 
+        [Min(0f)] 
+        [SerializeField]
+        private float invincibilityDuration = 5f;
     
         public int CurrentHealth { get; private set; }
         public int MaxHealth => maxHealth;
         public event Action<int> Damaged;
+
+        private float _invincibleUntil;
+        
+        public bool IsInvincible => Time.time < _invincibleUntil;
 
         private void Awake()
         {
@@ -23,7 +32,7 @@ namespace Player
     
         public void TakeDamage(int damage)
         {
-            if (damage <= 0 || CurrentHealth <= 0)
+            if (damage <= 0 || CurrentHealth <= 0 || IsInvincible)
             {
                 return;
             }
@@ -32,6 +41,11 @@ namespace Player
             CurrentHealth = Mathf.Max(CurrentHealth - damage, 0);
 
             int appliedDamage = previousHealth - CurrentHealth;
+
+            if (CurrentHealth > 0)
+            {
+                _invincibleUntil = Time.time + invincibilityDuration;
+            }
             
             Damaged?.Invoke(appliedDamage);
             HealthChanged?.Invoke(CurrentHealth);

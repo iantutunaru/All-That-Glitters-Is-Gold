@@ -173,6 +173,8 @@ GameObject:
   - component: {fileID: 7948170187413700832}
   - component: {fileID: 7139324562856997627}
   - component: {fileID: 8396434931751901717}
+  - component: {fileID: 6556843964006503161}
+  - component: {fileID: 8452303862800379891}
   m_Layer: 8
   m_Name: Player
   m_TagString: Player
@@ -481,6 +483,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
+  invincibilityDuration: 5
 --- !u!114 &8396434931751901717
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -495,6 +498,42 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerDamageAnimation
   playerHealth: {fileID: 7139324562856997627}
   playerAnimator: {fileID: 2412614604562418686}
+--- !u!114 &6556843964006503161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943410767367420286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bd63ab6b77267b47acfd8871b594080, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Skins.PlayerSkin
+  playerProgress: {fileID: 0}
+  skins:
+  - {fileID: 11400000, guid: 1b8f7c7c734795b4ebb71d570b75f197, type: 2}
+  - {fileID: 11400000, guid: 807cabaf199993949b6af14d49aabf31, type: 2}
+  - {fileID: 11400000, guid: addbbee7973df0646b5dbd4df7b0a0b4, type: 2}
+  - {fileID: 11400000, guid: c6ca38a1ddb526d45acd47a9d13a44ed, type: 2}
+  characterRenderer: {fileID: 7016819481195247088}
+--- !u!114 &8452303862800379891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 943410767367420286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b74d18261986a74b98b416e971e79da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerInvincibilityFade
+  playerHealth: {fileID: 7139324562856997627}
+  renderers:
+  - {fileID: 7016819481195247088}
+  minimumOpacity: 0.2
+  fadeDuration: 0.35
 --- !u!1 &1072520805323614697
 GameObject:
   m_ObjectHideFlags: 0
