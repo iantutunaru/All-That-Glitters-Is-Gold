@@ -37,11 +37,11 @@ namespace Chunk
             _pickups = GetComponentsInChildren<Pickup.Pickup>(true);
         }
 
-        public void PrepareForUse(ScoreManager scoreManager)
+        public void PrepareForUse(ScoreManager scoreManager, AudioManager audioManager)
         {
             foreach (CoinPickup coin in _coinPickups)
             {
-                coin.Initialize(scoreManager);
+                coin.Initialize(scoreManager, audioManager);
                 coin.gameObject.SetActive(true);
             }
 

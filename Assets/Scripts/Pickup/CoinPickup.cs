@@ -5,13 +5,17 @@ namespace Pickup
 {
     public class CoinPickup : Pickup
     {
-        [Min(1)] [SerializeField] private int scoreValue = 1;
+        [Min(1)] 
+        [SerializeField] private int scoreValue = 1;
+        [SerializeField] private AudioClip pickupSound;
         
-        [SerializeField] ScoreManager _scoreManager;
+        private ScoreManager _scoreManager;
+        private AudioManager _audioManager;
 
-        public void Initialize(ScoreManager scoreManager)
+        public void Initialize(ScoreManager scoreManager, AudioManager audioManager)
         {
             _scoreManager = scoreManager;
+            _audioManager = audioManager;
         }
         
         protected override void OnPickup(GameObject collector)
@@ -24,6 +28,11 @@ namespace Pickup
             }
             
             _scoreManager.AddScore(scoreValue);
+
+            if (_audioManager != null)
+            {
+                _audioManager.PlaySfx(pickupSound);
+            }
         }
     }
 }

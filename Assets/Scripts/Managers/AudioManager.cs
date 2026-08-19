@@ -23,7 +23,7 @@ namespace Managers
         private const string SfxPreference = "Audio.SFX";
         
         private const float DefaultMasterVolume = 1.0f;
-        private const float DefaultMusicVolume = 0.5f;
+        private const float DefaultMusicVolume = 0.25f;
         private const float DefaultSfxVolume = 0.8f;
 
         private const float MinimumDecibels = -80f;
@@ -34,9 +34,9 @@ namespace Managers
 
         private void Awake()
         {
-            float master =  PlayerPrefs.GetFloat(MasterParameter, DefaultMasterVolume);
-            float music =  PlayerPrefs.GetFloat(MusicParameter, DefaultMusicVolume);
-            float sfx =  PlayerPrefs.GetFloat(SfxParameter, DefaultSfxVolume);
+            float master =  PlayerPrefs.GetFloat(MasterPreference, DefaultMasterVolume);
+            float music =  PlayerPrefs.GetFloat(MusicPreference, DefaultMusicVolume);
+            float sfx =  PlayerPrefs.GetFloat(SfxPreference, DefaultSfxVolume);
             
             SetMasterVolume(master);
             SetMusicVolume(music);

@@ -25,6 +25,7 @@ namespace Managers
         
         [Header("References")]
         [SerializeField] private ScoreManager scoreManager;
+        [SerializeField] private AudioManager audioManager;
         
         private readonly Queue<Chunk.Chunk> _activeChunks = new Queue<Chunk.Chunk>();
         private readonly Dictionary<Chunk.Chunk, ObjectPool<Chunk.Chunk>> _pools = new();
@@ -91,7 +92,7 @@ namespace Managers
             
             _startingChunkInstance.PlaceStartAt(transform.position, transform.rotation);
             
-            _startingChunkInstance.PrepareForUse(scoreManager);
+            _startingChunkInstance.PrepareForUse(scoreManager, audioManager);
             _startingChunkInstance.gameObject.SetActive(true);
             
             _activeChunks.Enqueue(_startingChunkInstance);
@@ -146,7 +147,7 @@ namespace Managers
                 return null;
             }
             
-            newChunk.PrepareForUse(scoreManager);
+            newChunk.PrepareForUse(scoreManager, audioManager);
             newChunk.gameObject.SetActive(true);
             
             _activeChunks.Enqueue(newChunk);

@@ -191,7 +191,7 @@ MonoBehaviour:
   randomizeAnimationPhase: 1
   rotationSpeed: 90
   scoreValue: 1
-  _scoreManager: {fileID: 0}
+  pickupSound: {fileID: 8300000, guid: 6711fe5b31ac4604fbbea49bff57f66b, type: 3}
 --- !u!1 &7595929837608977570
 GameObject:
   m_ObjectHideFlags: 0
