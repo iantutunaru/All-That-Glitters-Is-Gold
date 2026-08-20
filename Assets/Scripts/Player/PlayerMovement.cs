@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Managers;
@@ -7,6 +8,10 @@ namespace Player
     [RequireComponent(typeof(Rigidbody))]
     public class PlayerMovement : MonoBehaviour
     {
+        public event Action JumpStarted;
+        public event Action Landed;
+        public event Action SlideStarted;
+        
         [Header("Lane Movement")] 
         [Range(0.1f, 10.0f)] 
         [SerializeField] private float moveSpeed = 2f;
@@ -114,6 +119,7 @@ namespace Player
             {
                 SetVerticalState(VerticalState.Jumping);
                 _jumpTime = 0f;
+                JumpStarted?.Invoke();
             }
         }
 
@@ -123,6 +129,7 @@ namespace Player
             {
                 SetVerticalState(VerticalState.Ducking);
                 _duckTime = 0f;
+                SlideStarted?.Invoke();
                 
                 bodyCollider.height = duckHeight;
                 bodyCollider.center = _standingCenter - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
@@ -142,6 +149,7 @@ namespace Player
                 {
                     position.y = _groundY;
                     SetVerticalState(VerticalState.Grounded);
+                    Landed?.Invoke();
                 }
             } else if (_verticalState == VerticalState.Ducking)
             {

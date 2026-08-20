@@ -36,7 +36,7 @@ namespace Managers
         private const string SfxPreference = "Audio.SFX";
         
         private const float DefaultMasterVolume = 1.0f;
-        private const float DefaultMusicVolume = 0.25f;
+        private const float DefaultMusicVolume = 0.2f;
         private const float DefaultSfxVolume = 0.8f;
 
         private const float MinimumDecibels = -80f;
