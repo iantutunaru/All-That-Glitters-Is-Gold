@@ -573,9 +573,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1824569838}
-        m_TargetAssemblyTypeName: Managers.PauseMenuController, Assembly-CSharp
-        m_MethodName: Restart
+      - m_Target: {fileID: 1824569839}
+        m_TargetAssemblyTypeName: Managers.GameOverController, Assembly-CSharp
+        m_MethodName: TryAgain
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2831,9 +2831,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Exit
-
-'
+  m_text: Main Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3467,7 +3465,7 @@ GameObject:
   - component: {fileID: 952604125}
   - component: {fileID: 952604124}
   m_Layer: 5
-  m_Name: Exit Button
+  m_Name: Main Menu Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3537,9 +3535,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1824569838}
-        m_TargetAssemblyTypeName: Managers.PauseMenuController, Assembly-CSharp
-        m_MethodName: Exit
+      - m_Target: {fileID: 1824569839}
+        m_TargetAssemblyTypeName: Managers.GameOverController, Assembly-CSharp
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3771,9 +3769,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Exit
-
-'
+  m_text: Main Menu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -4496,7 +4492,7 @@ GameObject:
   - component: {fileID: 1522199184}
   - component: {fileID: 1522199183}
   m_Layer: 5
-  m_Name: Exit Button
+  m_Name: Main Menu Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4568,7 +4564,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1824569838}
         m_TargetAssemblyTypeName: Managers.PauseMenuController, Assembly-CSharp
-        m_MethodName: Exit
+        m_MethodName: ReturnToMainMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5817,7 +5813,7 @@ MonoBehaviour:
   playerHealth: {fileID: 2050891029}
   gameOverUI: {fileID: 1758543841}
   tryAgainButton: {fileID: 153932048}
-  exitButton: {fileID: 952604124}
+  mainMenuButton: {fileID: 952604124}
   audioManager: {fileID: 516767326}
   gameOverSound: {fileID: 8300000, guid: f120d15190f1b5b4bbc49a3807cd6bf6, type: 3}
   gameOverVolume: 0.8
@@ -12176,6 +12172,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1824569838}
+    - target: {fileID: 4115865990988363069, guid: 122f6adac29536a4090c203af83cb8b1, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: ShowPauseMenu
+      objectReference: {fileID: 0}
     - target: {fileID: 4220312976615572692, guid: 122f6adac29536a4090c203af83cb8b1, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

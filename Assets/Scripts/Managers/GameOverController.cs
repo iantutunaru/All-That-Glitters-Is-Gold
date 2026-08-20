@@ -18,7 +18,7 @@ namespace Managers
         [Header("UI references")]
         [SerializeField] private GameObject gameOverUI; 
         [SerializeField] private Button tryAgainButton;
-        [SerializeField] private Button exitButton;
+        [SerializeField] private Button mainMenuButton;
 
         [Header("Audio")]
         [SerializeField] private AudioManager audioManager;
@@ -37,6 +37,16 @@ namespace Managers
         private void OnDisable()
         {
             playerHealth.Died -= ShowGameOver;
+        }
+
+        public void TryAgain()
+        {
+            gameFlow.Restart();
+        }
+
+        public void ReturnToMainMenu()
+        {
+            gameFlow.ReturnToMainMenu();
         }
 
         private void ShowGameOver()

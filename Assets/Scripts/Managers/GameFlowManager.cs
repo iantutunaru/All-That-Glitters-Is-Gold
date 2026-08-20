@@ -13,6 +13,8 @@ namespace Managers
     
     public class GameFlowManager : MonoBehaviour
     {
+        private const string MainMenuScene = "00 - Main Menu";
+        
         public GameState State { get; private set; } = GameState.Playing;
         
         public event Action<GameState> StateChanged;
@@ -56,10 +58,10 @@ namespace Managers
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
 
-        public void Exit()
+        public void ReturnToMainMenu()
         {
             Time.timeScale = 1f;
-            Application.Quit();
+            SceneManager.LoadScene(MainMenuScene);
         }
     }
 }

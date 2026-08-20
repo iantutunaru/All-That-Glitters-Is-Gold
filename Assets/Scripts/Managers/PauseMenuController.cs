@@ -33,7 +33,7 @@ namespace Managers
             audioOptionsContainer.SetActive(true);
         }
 
-        public void ShowMainMenu()
+        public void ShowPauseMenu()
         {
             audioOptionsContainer.SetActive(false);
             mainContainer.SetActive(true);
@@ -44,7 +44,7 @@ namespace Managers
             if (!gameFlow.Pause())
                 return;
 
-            ShowMainMenu();
+            ShowPauseMenu();
             pauseMenu.SetActive(true);
             resumeButton.Select();
         }
@@ -58,6 +58,6 @@ namespace Managers
         }
 
         public void Restart() => gameFlow.Restart();
-        public void Exit() => gameFlow.Exit();
+        public void ReturnToMainMenu() => gameFlow.ReturnToMainMenu();
     }
 }
