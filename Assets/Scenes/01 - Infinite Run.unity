@@ -9409,7 +9409,7 @@ AudioSource:
   m_GameObject: {fileID: 2048209638}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 8755482375576889680, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  OutputAudioMixerGroup: {fileID: 9069437075154705913, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -9508,17 +9508,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d6ea8048e541b5429752e20d3a65ebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
---- !u!114 &2050891034 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7948170187413700832, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-  m_PrefabInstance: {fileID: 4557366946122288908}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 140f3474b457bc1468eebafd0f99a09c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerMovement
 --- !u!1 &2052159821
 GameObject:
   m_ObjectHideFlags: 0
@@ -14817,25 +14806,9 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-      propertyPath: jumpSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 03c27094fe328d440a9bce29a9c5c12f, type: 3}
-    - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-      propertyPath: slideSound
-      value: 
-      objectReference: {fileID: 8300000, guid: e930a57b3f6cec842ab6d43d25df6756, type: 3}
-    - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       propertyPath: audioManager
       value: 
       objectReference: {fileID: 516767326}
-    - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-      propertyPath: landingSound
-      value: 
-      objectReference: {fileID: 8300000, guid: 26405ee3d47d41644a8c042204e4a6b2, type: 3}
-    - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
-      propertyPath: playerMovement
-      value: 
-      objectReference: {fileID: 2050891034}
     - target: {fileID: 6556843964006503161, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       propertyPath: playerProgress
       value: 
