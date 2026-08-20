@@ -13,6 +13,8 @@ namespace Progress
         public event Action Changed;
 
         public int Balance => _data.balance;
+        public int LastScore => _data.lastScore;
+        public int BestScore => _data.bestScore;
         public string EquippedSkinId => _data.equippedSkinId;
         
         private SaveData _data;
@@ -22,6 +24,8 @@ namespace Progress
         private class SaveData
         {
             public int balance;
+            public int lastScore;
+            public int bestScore;
             public string equippedSkinId;
             public List<string> unlockedSkinIds = new();
         }
@@ -44,6 +48,20 @@ namespace Progress
             }
             
             _data.balance += amount;
+            Save();
+        }
+
+        public void RecordRun(int score)
+        {
+            if (score < 0)
+            {
+                return;
+            }
+            
+            _data.lastScore = score;
+            _data.bestScore = Mathf.Max(_data.bestScore, score);
+            _data.balance += score;
+
             Save();
         }
 

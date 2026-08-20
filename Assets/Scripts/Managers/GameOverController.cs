@@ -57,7 +57,7 @@ namespace Managers
             }
             
             _scoreBanked = true;
-            playerProgress.AddCurrency(scoreManager.CurrentScore);
+            playerProgress.RecordRun(scoreManager.CurrentScore);
         }
     }
 }

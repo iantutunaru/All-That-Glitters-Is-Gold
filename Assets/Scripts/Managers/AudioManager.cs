@@ -6,17 +6,6 @@ namespace Managers
 {
     public class AudioManager : MonoBehaviour
     {
-        [Header("References")] 
-        [SerializeField] private GameFlowManager gameFlow;
-        
-        [Header("Snapshots")]
-        [SerializeField] private AudioMixerSnapshot gameplaySnapshot;
-        [SerializeField] private AudioMixerSnapshot pausedSnapshot;
-        [SerializeField] private AudioMixerSnapshot gameOverSnapshot;
-
-        [Min(0f)] 
-        [SerializeField] private float snapshotTransitionDuration = 0.25f;
-        
         [Header("Audio Sources and Mixers")]
         [SerializeField] private AudioSource musicSource;
         [SerializeField] private AudioSource sfxSource;
@@ -55,20 +44,9 @@ namespace Managers
             SetMusicVolume(music);
             SetSfxVolume(sfx);
         }
-
-        private void OnEnable()
-        {
-            gameFlow.StateChanged += HandleGameStateChanged;
-        }
-
-        private void OnDisable()
-        {
-            gameFlow.StateChanged -= HandleGameStateChanged;
-        }
-
+        
         private void Start()
         {
-            ApplySnapshot(gameFlow.State, 0f);
             PlayMusic(startingMusic);
         }
 
@@ -97,24 +75,7 @@ namespace Managers
             ApplyVolume(SfxParameter, SfxVolume);
             PlayerPrefs.SetFloat(SfxPreference, SfxVolume);
         }
-
-        private void HandleGameStateChanged(GameState state)
-        {
-            ApplySnapshot(state, snapshotTransitionDuration);
-        }
-
-        private void ApplySnapshot(GameState state, float duration)
-        {
-            AudioMixerSnapshot snapshot = state switch
-            {
-                GameState.Paused => pausedSnapshot,
-                GameState.GameOver => gameOverSnapshot,
-                _ => gameplaySnapshot
-            };
-            
-            snapshot.TransitionTo(duration);
-        }
-
+        
         private void ApplyVolume(string parameter, float linearVolume)
         {
             float decibels = linearVolume <= 0.0001f ? MinimumDecibels : Mathf.Log10(linearVolume) * 20f;

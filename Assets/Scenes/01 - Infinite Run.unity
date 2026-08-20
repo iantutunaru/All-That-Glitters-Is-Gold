@@ -2513,11 +2513,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1f75125969d50d4196511419c299aa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.AudioManager
-  gameFlow: {fileID: 516767325}
-  gameplaySnapshot: {fileID: 24500006, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
-  pausedSnapshot: {fileID: -5630216297252392932, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
-  gameOverSnapshot: {fileID: -7278006636704198383, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
-  snapshotTransitionDuration: 0.25
   musicSource: {fileID: 1315258328}
   sfxSource: {fileID: 2048209640}
   uiSource: {fileID: 1838753506}
@@ -7762,6 +7757,7 @@ GameObject:
   - component: {fileID: 1824569838}
   - component: {fileID: 1824569841}
   - component: {fileID: 1824569842}
+  - component: {fileID: 1824569843}
   m_Layer: 0
   m_Name: Controllers
   m_TagString: Untagged
@@ -7868,6 +7864,23 @@ MonoBehaviour:
   - {fileID: 628203867}
   - {fileID: 1522199183}
   - {fileID: 870257576}
+--- !u!114 &1824569843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824569837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8ace16ad86434d4dbddd937cfda29e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Managers.GameplayAudioController
+  gameFlow: {fileID: 516767325}
+  gameplaySnapshot: {fileID: 24500006, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  pauseSnapshot: {fileID: -5630216297252392932, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  gameOverSnapshot: {fileID: -7278006636704198383, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  transitionDuration: 0.1
 --- !u!1 &1838753504
 GameObject:
   m_ObjectHideFlags: 0
