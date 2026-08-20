@@ -550,7 +550,9 @@ MonoBehaviour:
   playerHealth: {fileID: 7139324562856997627}
   audioManager: {fileID: 0}
   damageSound: {fileID: 8300000, guid: 5d971884b6b242f49ae078f0ebea952c, type: 3}
+  healSound: {fileID: 8300000, guid: 6299e0aa97fea8c4aa60c7d8b01e699c, type: 3}
   damageVolume: 0.5
+  healVolume: 0.7
 --- !u!1 &1072520805323614697
 GameObject:
   m_ObjectHideFlags: 0

@@ -14806,6 +14806,10 @@ PrefabInstance:
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+      propertyPath: healSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 6299e0aa97fea8c4aa60c7d8b01e699c, type: 3}
+    - target: {fileID: 5404815268628133449, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       propertyPath: audioManager
       value: 
       objectReference: {fileID: 516767326}

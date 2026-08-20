@@ -20,6 +20,7 @@ namespace Player
         public int CurrentHealth { get; private set; }
         public int MaxHealth => maxHealth;
         public event Action<int> Damaged;
+        public event Action<int> Healed;
 
         private float _invincibleUntil;
         
@@ -69,8 +70,12 @@ namespace Player
             {
                 return;
             }
+
+            int appliedHealing = newHealth - CurrentHealth;
         
             CurrentHealth = newHealth;
+            
+            Healed?.Invoke(appliedHealing);
             HealthChanged?.Invoke(CurrentHealth);
         }
     }
