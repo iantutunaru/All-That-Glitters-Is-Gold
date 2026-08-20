@@ -2513,6 +2513,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1f75125969d50d4196511419c299aa1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.AudioManager
+  gameFlow: {fileID: 516767325}
+  gameplaySnapshot: {fileID: 24500006, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  pausedSnapshot: {fileID: -5630216297252392932, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  gameOverSnapshot: {fileID: -7278006636704198383, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  snapshotTransitionDuration: 0.25
   musicSource: {fileID: 1315258328}
   sfxSource: {fileID: 2048209640}
   uiSource: {fileID: 1838753506}
@@ -5548,7 +5553,7 @@ AudioSource:
   m_GameObject: {fileID: 1315258326}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: -6374318170560498407, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
+  OutputAudioMixerGroup: {fileID: 318499943770465126, guid: b8c7cd9cd93c9f5418faa40da4d1b71f, type: 2}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
@@ -7756,6 +7761,7 @@ GameObject:
   - component: {fileID: 1824569839}
   - component: {fileID: 1824569838}
   - component: {fileID: 1824569841}
+  - component: {fileID: 1824569842}
   m_Layer: 0
   m_Name: Controllers
   m_TagString: Untagged
@@ -7836,6 +7842,32 @@ MonoBehaviour:
   damageSlowdown: 2
   maximumAnimationMultiplier: 1.4
   playerHealth: {fileID: 2050891029}
+--- !u!114 &1824569842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1824569837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0958e594d98648046987ce8db9c68f44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.UIAudioController
+  audioManager: {fileID: 516767326}
+  clickSound: {fileID: 8300000, guid: 3899ad3d3fdd1794f87db381b2c95d18, type: 3}
+  clickVolume: 0.7
+  buttons:
+  - {fileID: 153932048}
+  - {fileID: 952604124}
+  - {fileID: 2052159824}
+  - {fileID: 84011734}
+  - {fileID: 515398451}
+  - {fileID: 1698247130}
+  - {fileID: 2024098442}
+  - {fileID: 628203867}
+  - {fileID: 1522199183}
+  - {fileID: 870257576}
 --- !u!1 &1838753504
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,13 +1,21 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Managers
 {
-    public enum GameState { Playing, Paused, GameOver }
+    public enum GameState
+    {
+        Playing,
+        Paused,
+        GameOver
+    }
     
     public class GameFlowManager : MonoBehaviour
     {
         public GameState State { get; private set; } = GameState.Playing;
+        
+        public event Action<GameState> StateChanged;
         
         public bool Pause()
         {
@@ -18,6 +26,7 @@ namespace Managers
             
             State = GameState.Paused;
             Time.timeScale = 0f;
+            StateChanged?.Invoke(State);
             return true;
         }
 
@@ -30,12 +39,14 @@ namespace Managers
             
             State = GameState.Playing;
             Time.timeScale = 1f;
+            StateChanged?.Invoke(State);
             return true;
         }
 
         public void EnterGameOver()
         {
             State = GameState.GameOver;
+            StateChanged?.Invoke(State);
             Time.timeScale = 0f;
         }
         
