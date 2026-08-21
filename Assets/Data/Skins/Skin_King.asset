@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skins.SkinDefinition
   id: king
   displayName: King
-  price: 4
+  price: 2000
   icon: {fileID: 21300000, guid: 1a60caef25a87c54f87b1a5ca6d10bc3, type: 3}
   mesh: {fileID: -6700989385495776259, guid: 45c3848418decf7449815f900620c8c2, type: 3}
   materials:

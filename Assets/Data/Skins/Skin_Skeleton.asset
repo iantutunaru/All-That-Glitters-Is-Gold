@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Skins.SkinDefinition
   id: skeleton
   displayName: Skeleton
-  price: 2
+  price: 500
   icon: {fileID: 21300000, guid: 6b9d8482dcc5af3429992cd4e692e675, type: 3}
   mesh: {fileID: -4762614822526670167, guid: 45c3848418decf7449815f900620c8c2, type: 3}
   materials:
