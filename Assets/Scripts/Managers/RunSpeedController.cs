@@ -31,6 +31,7 @@ namespace Managers
         [SerializeField] private PlayerHealth playerHealth;
         
         public float CurrentSpeed { get; private set; }
+        public float NormalizedSpeed => Mathf.InverseLerp(startingSpeed, maximumSpeed, CurrentSpeed);
         
         public float AnimationSpeedMultiplier
         {
