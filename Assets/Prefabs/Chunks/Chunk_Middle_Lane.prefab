@@ -132,11 +132,19 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2584072476992395420, guid: a7625078d76badf468304c42dff538e6, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7530751221649148168}
+    - targetCorrespondingSourceObject: {fileID: 8399509741285100521, guid: a7625078d76badf468304c42dff538e6, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7771996029792357505}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a7625078d76badf468304c42dff538e6, type: 3}
 --- !u!4 &4532442196817271093 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2584072476992395420, guid: a7625078d76badf468304c42dff538e6, type: 3}
+  m_PrefabInstance: {fileID: 2105995844782522793}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7614194487296608832 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8399509741285100521, guid: a7625078d76badf468304c42dff538e6, type: 3}
   m_PrefabInstance: {fileID: 2105995844782522793}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2538927229086562267
@@ -414,6 +422,68 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 3370015100224212810, guid: 7f5f1f5fafe51234c933a679f42eacb4, type: 3}
   m_PrefabInstance: {fileID: 6569084358072972605}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &6768325801756195165
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 7614194487296608832}
+    m_Modifications:
+    - target: {fileID: 2933329968848875255, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_Name
+      value: Mushroom_Green
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.43
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.433261
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9793829
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.13863869
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.14476071
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.025155704
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -15.324
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 17.532
+      objectReference: {fileID: 0}
+    - target: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: -5.319
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+--- !u!4 &7771996029792357505 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3906381482646369756, guid: 28aa479a433dfed43bebcdec7d81d9aa, type: 3}
+  m_PrefabInstance: {fileID: 6768325801756195165}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7318118063882863483
 PrefabInstance:
