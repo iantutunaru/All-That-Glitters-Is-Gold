@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &465781271404735813
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3369679373948240818, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_Name
+      value: Mushroom_Green
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3476929389987829913, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3774434186872309578, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 54061fa668860e54a8e96694301d76a9, type: 2}
+    - target: {fileID: 5289912711819529717, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_Color.b
+      value: 0.2392157
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289912711819529717, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_Color.g
+      value: 0.25490198
+      objectReference: {fileID: 0}
+    - target: {fileID: 5289912711819529717, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_Color.r
+      value: 0.20392159
+      objectReference: {fileID: 0}
+    - target: {fileID: 5313779112990159486, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 4300000, guid: 0009069052d553c40befa83ad3c9081b, type: 3}
+    - target: {fileID: 8386647639328923925, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.b
+      value: 0.23921569
+      objectReference: {fileID: 0}
+    - target: {fileID: 8386647639328923925, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.g
+      value: 0.25490198
+      objectReference: {fileID: 0}
+    - target: {fileID: 8386647639328923925, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.key0.r
+      value: 0.20392157
+      objectReference: {fileID: 0}
+    - target: {fileID: 8386647639328923925, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+      propertyPath: ColorModule.gradient.maxGradient.m_ColorSpace
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 2492816067860376446, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9676f8eda7d017c458c697df0d7991e4, type: 3}
