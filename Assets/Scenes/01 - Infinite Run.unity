@@ -6871,6 +6871,11 @@ Animator:
   m_CorrespondingSourceObject: {fileID: 2412614604562418686, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
   m_PrefabInstance: {fileID: 4557366946122288908}
   m_PrefabAsset: {fileID: 0}
+--- !u!54 &2050891047 stripped
+Rigidbody:
+  m_CorrespondingSourceObject: {fileID: 2849969880995238640, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+  m_PrefabInstance: {fileID: 4557366946122288908}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &2050891049 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7311676795059889110, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
@@ -6899,7 +6904,9 @@ MonoBehaviour:
   playerMovement: {fileID: 2050891045}
   playerInput: {fileID: 2050891049}
   playerAnimator: {fileID: 2050891046}
+  rigidBody: {fileID: 2050891047}
   finalPoseDelay: 0.2
+  fallAcceleration: 18
 --- !u!224 &2052159822 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5538434562828398041, guid: d5b67a8500d15cc459f6eac44fc885ae, type: 3}

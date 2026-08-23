@@ -68,6 +68,8 @@ namespace Player
         private float _targetLaneX;
         private float _laneProgress;
         private bool _isChangingLane;
+        
+        public float GroundY => _groundY;
 
         private void Awake()
         {
@@ -181,10 +183,6 @@ namespace Player
         {
             _isChangingLane = false;
             _laneProgress = 1f;
-            
-            Vector3 position = rigidBody.position;
-            position.y = _groundY;
-            rigidBody.position = position;
 
             bodyCollider.height = _standingHeight;
             bodyCollider.center = _standingCenter;

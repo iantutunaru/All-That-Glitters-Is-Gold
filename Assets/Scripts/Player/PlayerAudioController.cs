@@ -49,7 +49,7 @@ namespace Player
         
         private void PlayDamageSound(int damage)
         {
-            if (playerHealth.CurrentHealth <= 0)
+            if (damage <= 0)
             {
                 return;
             }
