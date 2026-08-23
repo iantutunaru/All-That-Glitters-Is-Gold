@@ -177,6 +177,27 @@ namespace Player
             playerAnimator.SetBool(IsSlidingHash, state == VerticalState.Ducking);
         }
 
+        public void LockForDeath()
+        {
+            _isChangingLane = false;
+            _laneProgress = 1f;
+            
+            Vector3 position = rigidBody.position;
+            position.y = _groundY;
+            rigidBody.position = position;
+
+            bodyCollider.height = _standingHeight;
+            bodyCollider.center = _standingCenter;
+            bodyCollider.enabled =  false;
+            
+            playerVisual.localScale = _standingVisualScale;
+            playerVisual.localPosition = _standingVisualPosition;
+            
+            SetVerticalState(VerticalState.Grounded);
+            
+            enabled = false;
+        }
+
         public void OnMove(InputAction.CallbackContext context)
         {
             if (!context.performed) return;
