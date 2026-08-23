@@ -8,6 +8,7 @@ namespace Managers
     {
         Playing,
         Paused,
+        Dying,
         GameOver
     }
     
@@ -42,6 +43,20 @@ namespace Managers
             State = GameState.Playing;
             Time.timeScale = 1f;
             StateChanged?.Invoke(State);
+            return true;
+        }
+
+        public bool EnterDying()
+        {
+            if (State != GameState.Playing)
+            {
+                return false;
+            }
+            
+            State = GameState.Dying;
+            Time.timeScale = 0f;
+            StateChanged?.Invoke(State);
+            
             return true;
         }
 

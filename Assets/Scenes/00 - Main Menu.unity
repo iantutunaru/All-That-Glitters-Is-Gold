@@ -6860,6 +6860,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2844449125127261420, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3804613308830989778, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
       propertyPath: m_AnchorMax.x
       value: 1
