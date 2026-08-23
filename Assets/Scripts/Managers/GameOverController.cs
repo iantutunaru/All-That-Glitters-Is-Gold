@@ -1,4 +1,3 @@
-using Player;
 using Progress;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,9 +10,6 @@ namespace Managers
         [SerializeField] private GameFlowManager gameFlow;
         [SerializeField] private ScoreManager scoreManager;
         [SerializeField] private PlayerProgress playerProgress;
-        
-        [Header("Player references")]
-        [SerializeField] private PlayerHealth playerHealth;
         
         [Header("UI references")]
         [SerializeField] private GameObject gameOverUI; 
@@ -28,15 +24,17 @@ namespace Managers
         [SerializeField] private float gameOverVolume = 0.8f;
         
         private bool _scoreBanked;
+        private bool _isShown;
         
         private void OnEnable()
         {
-            playerHealth.Died += ShowGameOver;
+            gameFlow.StateChanged += HandleGameStateChanged;
+            HandleGameStateChanged(gameFlow.State);
         }
 
         private void OnDisable()
         {
-            playerHealth.Died -= ShowGameOver;
+            gameFlow.StateChanged -= HandleGameStateChanged;
         }
 
         public void TryAgain()
@@ -49,9 +47,19 @@ namespace Managers
             gameFlow.ReturnToMainMenu();
         }
 
+        private void HandleGameStateChanged(GameState state)
+        {
+            if (state != GameState.GameOver || _isShown)
+            {
+                return;
+            }
+            
+            _isShown = true;
+            ShowGameOver();
+        }
+
         private void ShowGameOver()
         {
-            gameFlow.EnterGameOver();
             BankRunScore();
             
             gameOverUI.SetActive(true);

@@ -5607,7 +5607,6 @@ MonoBehaviour:
   gameFlow: {fileID: 516767325}
   scoreManager: {fileID: 516767324}
   playerProgress: {fileID: 558730215}
-  playerHealth: {fileID: 2050891029}
   gameOverUI: {fileID: 1758543841}
   tryAgainButton: {fileID: 923787993}
   mainMenuButton: {fileID: 816735878}
@@ -6856,6 +6855,51 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Feedback.PlayerHealFeedbackController
   playerHealth: {fileID: 2050891029}
   healEffect: {fileID: 1106062438}
+--- !u!114 &2050891045 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7948170187413700832, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+  m_PrefabInstance: {fileID: 4557366946122288908}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223812984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 140f3474b457bc1468eebafd0f99a09c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerMovement
+--- !u!95 &2050891046 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2412614604562418686, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+  m_PrefabInstance: {fileID: 4557366946122288908}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2050891049 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7311676795059889110, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+  m_PrefabInstance: {fileID: 4557366946122288908}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223812984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+--- !u!114 &2050891050
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223812984}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60b5e8adb37a5344eadadd445a26b935, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player.PlayerDeathController
+  gameFlow: {fileID: 516767325}
+  playerHealth: {fileID: 2050891029}
+  playerMovement: {fileID: 2050891045}
+  playerInput: {fileID: 2050891049}
+  playerAnimator: {fileID: 2050891046}
+  finalPoseDelay: 0.2
 --- !u!224 &2052159822 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5538434562828398041, guid: d5b67a8500d15cc459f6eac44fc885ae, type: 3}
@@ -12355,6 +12399,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2050891040}
+    - targetCorrespondingSourceObject: {fileID: 943410767367420286, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2050891050}
   m_SourcePrefab: {fileID: 100100000, guid: d624c4c2b3a6e904b8b01935f4eb47a5, type: 3}
 --- !u!1001 &5373766169927656594
 PrefabInstance:

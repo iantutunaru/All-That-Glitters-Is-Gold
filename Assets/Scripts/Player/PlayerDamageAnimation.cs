@@ -36,7 +36,7 @@ namespace Player
 
         private void PlayStumble(int appliedDamage)
         {
-            if (appliedDamage <= 0)
+            if (appliedDamage <= 0 || playerHealth.CurrentHealth <= 0)
             {
                 return;
             }
