@@ -491,14 +491,15 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chunk_Destroyed_Pillar_Right
       objectReference: {fileID: 0}
+    - target: {fileID: 7501411300393091222, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3511743091722408433, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
     - {fileID: 7718553586150503722, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 99166198348229942, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 638576549}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
 --- !u!4 &389631749 stripped
@@ -731,7 +732,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 739084385}
-  m_Father: {fileID: 1764714922}
+  m_Father: {fileID: 1871051906}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &739084384
 GameObject:
@@ -7236,6 +7237,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chunk_Collapsed_Left_Side
       objectReference: {fileID: 0}
+    - target: {fileID: 5217149514497909198, guid: eb837325132350846912f43309c43dce, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7706349251406258031, guid: eb837325132350846912f43309c43dce, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -7821,11 +7826,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 55, y: 5, z: 0}
---- !u!4 &1764714922 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 99166198348229942, guid: 55935baaa71db714b9a4cb4eca4e9dbb, type: 3}
-  m_PrefabInstance: {fileID: 389631748}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1791833624
 GameObject:
   m_ObjectHideFlags: 0
@@ -8090,12 +8090,20 @@ PrefabInstance:
     - {fileID: 8583176823519931444, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
     - {fileID: 3223567927913466095, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 9119861685708298015, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 638576549}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
 --- !u!4 &1871051905 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 949839192225186802, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
+  m_PrefabInstance: {fileID: 1871051904}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1871051906 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9119861685708298015, guid: 7f69fb5a9a02ad44db79e989a2541538, type: 3}
   m_PrefabInstance: {fileID: 1871051904}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1905375289
