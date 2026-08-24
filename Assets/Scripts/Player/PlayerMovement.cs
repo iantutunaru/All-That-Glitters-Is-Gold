@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using Managers;
 
 namespace Player
@@ -115,27 +114,35 @@ namespace Player
             rigidBody.MovePosition(nextPosition);
         }
 
-        public void OnJump(InputAction.CallbackContext context)
+        public bool TryJump()
         {
-            if (context.performed && _verticalState == VerticalState.Grounded)
+            if (!isActiveAndEnabled || _verticalState != VerticalState.Grounded)
             {
-                SetVerticalState(VerticalState.Jumping);
-                _jumpTime = 0f;
-                JumpStarted?.Invoke();
+                return false;
             }
+            
+            SetVerticalState(VerticalState.Jumping);
+            _jumpTime = 0f;
+            JumpStarted?.Invoke();
+            
+            return true;
         }
 
-        public void OnCrouch(InputAction.CallbackContext context)
+        public bool TrySlide()
         {
-            if (context.performed && _verticalState == VerticalState.Grounded)
+            if (!isActiveAndEnabled || _verticalState != VerticalState.Grounded)
             {
-                SetVerticalState(VerticalState.Ducking);
-                _duckTime = 0f;
-                SlideStarted?.Invoke();
-                
-                bodyCollider.height = duckHeight;
-                bodyCollider.center = _standingCenter - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
+                return false;
             }
+            
+            SetVerticalState(VerticalState.Ducking);
+            _duckTime = 0f;
+            SlideStarted?.Invoke();
+            
+            bodyCollider.height = duckHeight;
+            bodyCollider.center = _standingCenter - Vector3.up * ((_standingHeight - duckHeight) * 0.5f);
+            
+            return true;
         }
 
         private void UpdateVerticalMovement(ref Vector3 position)
@@ -195,48 +202,41 @@ namespace Player
             
             enabled = false;
         }
-
-        public void OnMove(InputAction.CallbackContext context)
+        
+        public bool TryMoveLeft()
         {
-            if (!context.performed) return;
-            
-            Vector2 input = context.ReadValue<Vector2>();
-            
-            HandleMovement(input);
+            return TryChangeLane(-1);
         }
 
-        private void HandleMovement(Vector2 input)
+        public bool TryMoveRight()
         {
-            int movementDirection;
-            
-            if (input.x > 0f)
-            {
-                movementDirection = 1;
-            }
-            else if (input.x < 0f)
-            {
-                movementDirection = -1;
-            }
-            else
-            {
-                return;
-            }
-            
-            int previousLane = _currentLane;
-            
-            _currentLane = Mathf.Clamp(_currentLane + movementDirection, 0, numOfLanes - 1);
+            return TryChangeLane(1);
+        }
 
-            if (_currentLane == previousLane)
+        private bool TryChangeLane(int direction)
+        {
+            if (!isActiveAndEnabled)
             {
-                return;
+                return false;
             }
             
-            PlayLaneChangeAnimation(movementDirection);
+            int nextLane = Mathf.Clamp(_currentLane + direction, 0, numOfLanes - 1);
 
+            if (nextLane == _currentLane)
+            {
+                return false;
+            }
+            
+            _currentLane = nextLane;
+            
+            PlayLaneChangeAnimation(direction);
+            
             _laneStartX = rigidBody.position.x;
             _targetLaneX = GetLanePosition(_currentLane);
             _laneProgress = 0f;
             _isChangingLane = true;
+            
+            return true;
         }
 
         private void PlayLaneChangeAnimation(int direction)
