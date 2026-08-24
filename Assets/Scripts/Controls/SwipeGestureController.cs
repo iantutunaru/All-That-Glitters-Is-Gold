@@ -28,7 +28,7 @@ namespace Controls
 
         public void OnPointerDown(PointerEventData eventData)
         {
-            if (_pointerId == NoPointer)
+            if (_pointerId != NoPointer)
             {
                 return;
             }

@@ -7057,13 +7057,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 5707632801960032560, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
       insertIndex: 2
       addedObject: {fileID: 895885284}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6517620887459054020, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1004576858}
   m_SourcePrefab: {fileID: 100100000, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
 --- !u!224 &1004576856 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5707632801960032560, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
   m_PrefabInstance: {fileID: 1004576855}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1004576857 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6517620887459054020, guid: de24a8eb950d7ed488a0b02901ed5a22, type: 3}
+  m_PrefabInstance: {fileID: 1004576855}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1004576858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1004576857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e2d83ff4b84004c4f84f0329f88cdb2f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UI.SafeAreaFitter
 --- !u!1 &1485256647
 GameObject:
   m_ObjectHideFlags: 0
