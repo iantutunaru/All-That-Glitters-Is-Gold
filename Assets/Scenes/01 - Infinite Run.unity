@@ -259,8 +259,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300, y: -54}
-  m_SizeDelta: {x: 420, y: 88}
+  m_AnchoredPosition: {x: 300, y: -41.68421}
+  m_SizeDelta: {x: 420, y: 83.36842}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &132480854
 MonoBehaviour:
@@ -526,8 +526,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300, y: -331}
-  m_SizeDelta: {x: 400, y: 34}
+  m_AnchoredPosition: {x: 300, y: -335.6842}
+  m_SizeDelta: {x: 400, y: 32.210526}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &316028512
 MonoBehaviour:
@@ -1973,8 +1973,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9f0a7f106af8ca744a6963edba8af8fc, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: 4b9761f4cee87d1499e2684968fa9988, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -2342,7 +2342,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2238251836377469176, guid: 48f79a2ee1cf8064290ad6ca4f78489d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -70
+      value: -66.31579
       objectReference: {fileID: 0}
     - target: {fileID: 2238251836377469176, guid: 48f79a2ee1cf8064290ad6ca4f78489d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2647,7 +2647,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 10
+  m_Spacing: 20
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
@@ -3645,8 +3645,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 200, y: -70}
-  m_SizeDelta: {x: 140, y: 140}
+  m_AnchoredPosition: {x: 200, y: -66.31579}
+  m_SizeDelta: {x: 140, y: 132.63158}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1234930693
 MonoBehaviour:
@@ -4190,8 +4190,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300, y: -178}
-  m_SizeDelta: {x: 400, y: 140}
+  m_AnchoredPosition: {x: 300, y: -169.6842}
+  m_SizeDelta: {x: 400, y: 132.63158}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1372353500
 MonoBehaviour:
@@ -5414,7 +5414,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1628659928448248917, guid: 322ac7dd26317e648879acff0f7a0354, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 72
+      value: 68.210526
       objectReference: {fileID: 0}
     - target: {fileID: 1628659928448248917, guid: 322ac7dd26317e648879acff0f7a0354, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5450,7 +5450,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1628659928448248917, guid: 322ac7dd26317e648879acff0f7a0354, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -394
+      value: -405.89474
       objectReference: {fileID: 0}
     - target: {fileID: 1628659928448248917, guid: 322ac7dd26317e648879acff0f7a0354, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5640,11 +5640,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab18322fe6d77114f9ae0e1dc889ef1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Managers.RunSpeedController
-  startingSpeed: 5
-  minimumSpeed: 5
-  maximumSpeed: 12
-  acceleration: 0.15
-  damageSlowdown: 2
+  startingSpeed: 7.5
+  minimumSpeed: 7.5
+  maximumSpeed: 15
+  acceleration: 0.2
+  damageSlowdown: 1
   maximumAnimationMultiplier: 1.4
   playerHealth: {fileID: 2050891029}
 --- !u!114 &1824569842
@@ -6221,8 +6221,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300, y: -281}
-  m_SizeDelta: {x: 400, y: 46}
+  m_AnchoredPosition: {x: 300, y: -277.7895}
+  m_SizeDelta: {x: 400, y: 43.57895}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1978020318
 MonoBehaviour:
@@ -6980,8 +6980,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 7b67b3355b0a441408274cf5c3264b63, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: c24f1df95c237b44bbc757d130a3f7da, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -12492,7 +12492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5538434562828398041, guid: d5b67a8500d15cc459f6eac44fc885ae, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -70
+      value: -66.31579
       objectReference: {fileID: 0}
     - target: {fileID: 5538434562828398041, guid: d5b67a8500d15cc459f6eac44fc885ae, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

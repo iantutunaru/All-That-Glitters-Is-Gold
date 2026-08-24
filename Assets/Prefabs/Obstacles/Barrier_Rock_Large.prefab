@@ -98,6 +98,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 11517547179175034, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
+      propertyPath: damage
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1180341741063641032, guid: 614c32b29cbb25c4082ab24aab3031bb, type: 3}
       propertyPath: m_Name
       value: Barrier_Rock_Large
