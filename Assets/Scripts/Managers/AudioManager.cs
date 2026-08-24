@@ -85,13 +85,20 @@ namespace Managers
 
         public void PlayMusic(AudioClip clip)
         {
-            if (clip == null || musicSource.clip == clip)
+            if (clip == null)
             {
                 return;
             }
-            
-            musicSource.clip = clip;
-            musicSource.Play();
+
+            if (musicSource.clip != clip)
+            {
+                musicSource.clip = clip;
+            }
+
+            if (!musicSource.isPlaying)
+            {
+                musicSource.Play();
+            }
         }
         
         public void PlaySfx(AudioClip clip, float volume = 1f)

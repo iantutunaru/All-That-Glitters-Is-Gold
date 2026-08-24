@@ -1,3 +1,4 @@
+using System.Collections;
 using Progress;
 using TMPro;
 using UnityEngine;
@@ -26,6 +27,8 @@ namespace UI
         [SerializeField] private Button controlsBackButton;
         [SerializeField] private Button creditsBackButton;
 
+        private bool _isStarting;
+        
         public void Start()
         {
             highScoreValue.SetText("{0:0000}", playerProgress.BestScore);
@@ -34,8 +37,13 @@ namespace UI
 
         public void StartGame()
         {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(GameplayScene);
+            if (_isStarting)
+            {
+                return;
+            }
+            
+            _isStarting =  true;
+            StartCoroutine(LoadGamePlayScene());
         }
         
         public void ShowMainMenu()
@@ -77,6 +85,13 @@ namespace UI
             
             creditsBackButton.Select();
         }
-        
+
+        private IEnumerator LoadGamePlayScene()
+        {
+            yield return null;
+            
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(GameplayScene);
+        }
     }
 }
