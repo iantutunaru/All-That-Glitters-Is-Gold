@@ -20,6 +20,14 @@ namespace Managers
             gameFlow.StateChanged += HandleGameStateChanged;
             ApplySnapshot(gameFlow.State, 0f);
         }
+
+        private void OnDisable()
+        {
+            if (gameFlow != null)
+            {
+                gameFlow.StateChanged -= HandleGameStateChanged;
+            }
+        }
         
         private void HandleGameStateChanged(GameState state)
         {

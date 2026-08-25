@@ -14,7 +14,6 @@ namespace Managers
         [Header("UI references")]
         [SerializeField] private GameObject gameOverUI; 
         [SerializeField] private Button tryAgainButton;
-        [SerializeField] private Button mainMenuButton;
 
         [Header("Audio")]
         [SerializeField] private AudioManager audioManager;
