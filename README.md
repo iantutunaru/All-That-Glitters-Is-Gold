@@ -6,6 +6,8 @@ A stylized fantasy endless runner built with Unity. Change lanes, jump, slide, c
 
 Created by **Ianis Tutunaru** as a game-development portfolio project.
 
+![Screenshot](https://github.com/iantutunaru/Peasants-Run/blob/main/Assets/Screenshots/1.png)
+
 ## Features
 
 - Three-lane endless-runner movement
