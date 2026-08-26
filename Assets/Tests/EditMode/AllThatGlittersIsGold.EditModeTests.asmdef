@@ -1,0 +1,21 @@
+{
+    "name": "AllThatGlittersIsGold.EditModeTests",
+    "rootNamespace": "AllThatGlittersIsGold.Tests.EditMode",
+    "references": [
+        "GUID:2becf06ad9a42164eb1af08e3d255d62"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

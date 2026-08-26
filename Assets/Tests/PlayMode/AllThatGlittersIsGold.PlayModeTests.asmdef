@@ -1,0 +1,19 @@
+{
+    "name": "AllThatGlittersIsGold.PlayModeTests",
+    "rootNamespace": "AllThatGlittersIsGold.Tests.PlayMode",
+    "references": [
+        "GUID:2becf06ad9a42164eb1af08e3d255d62"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
