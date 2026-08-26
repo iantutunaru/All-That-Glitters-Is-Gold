@@ -5724,7 +5724,6 @@ MonoBehaviour:
   playerProgress: {fileID: 558730215}
   gameOverUI: {fileID: 1758543841}
   tryAgainButton: {fileID: 923787993}
-  mainMenuButton: {fileID: 816735878}
   audioManager: {fileID: 516767326}
   gameOverSound: {fileID: 8300000, guid: f120d15190f1b5b4bbc49a3807cd6bf6, type: 3}
   gameOverVolume: 0.8
